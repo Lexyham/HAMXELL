@@ -1,0 +1,9 @@
+---
+import { H_PATHS, ARC_PATHS, RADIUS, EMBLEM_BOX } from '../../../../shared/branding/logo.js';
+const { size = 120, label = '', class: extra = '' } = Astro.props;
+---
+<svg class={`emblem ${extra}`.trim()} width={size} height={size} viewBox={EMBLEM_BOX} role={label ? 'img' : undefined} aria-label={label || undefined} aria-hidden={label ? undefined : 'true'} focusable="false">
+  <g class="arcs">{ARC_PATHS.map((d) => <path class="logo-arc" fill-rule="evenodd" d={d} />)}</g>
+  {H_PATHS.map((d) => <path class="logo-h" fill-rule="evenodd" d={d} />)}
+  <circle class="core" r={RADIUS} />
+</svg>

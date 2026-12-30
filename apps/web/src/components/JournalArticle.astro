@@ -1,0 +1,15 @@
+---
+import Markdown from './Markdown.astro';
+import Reactions from './Reactions.astro';
+import ContextStrip from './ContextStrip.astro';
+import { formatDate } from '../lib/api.js';
+const { post, updates = [], preview = false } = Astro.props;
+---
+<article class="section reading journal-article" data-section-reveal>
+  <p class="eyebrow muted"><a href="/journal">Journal</a> · {post.publishedAt ? <time datetime={post.publishedAt}>{formatDate(post.publishedAt)}</time> : 'Not yet published'} · {post.readingMinutes} min read</p>
+  <h1 class="title-xl">{post.title}</h1>
+  <Markdown text={post.body} preview={preview} />
+  {post.tags.length > 0 && <ul class="chips mt-15">{post.tags.map((t) => <li><a class="chip" href={`/journal?tag=${encodeURIComponent(t)}`}>{t}</a></li>)}</ul>}
+  {!preview && <div class="reactions-row"><Reactions type="JOURNAL_POST" id={post.id} counts={post.reactions} /></div>}
+  <ContextStrip projects={post.relatedProjects ?? []} updates={updates} />
+</article>

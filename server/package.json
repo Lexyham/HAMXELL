@@ -1,0 +1,1 @@
+{"name":"@hamxell/server","version":"0.1.0","private":true,"type":"module","dependencies":{"@hono/node-server":"^2.1.13","@node-rs/argon2":"^2.2.2","cheerio":"^1.2.0","drizzle-orm":"^0.45.4","hono":"^5.0.3","nodemailer":"^10.6.4","pg":"^8.23.1","sharp":"^0.35.6","zod":"^4.6.7"}}

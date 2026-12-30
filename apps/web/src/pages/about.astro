@@ -1,0 +1,30 @@
+---
+import Photo from '../components/Photo.astro';
+import Base from '../layouts/Base.astro';
+import Prose from '../components/Prose.astro';
+import { api } from '../lib/api.js';
+const [about, manifesto] = await Promise.all([api('/api/v1/pages/ABOUT', Astro.request), api('/api/v1/pages/MANIFESTO', Astro.request)]);
+const page = about.body?.data; const m = manifesto.body?.data;
+const temporarilyUnavailable = about.status >= 500;
+---
+<Base title={page ? `${page.title} — HAMXELL` : 'About — HAMXELL'} description={page?.summary || 'About HAMXELL.'}>
+  <section class="section reading page-intro" data-section-reveal aria-labelledby="h">
+    {page ? <>
+      <p class="eyebrow muted">About HAMXELL</p>
+      <h1 id="h" class="title-xl">{page.title}</h1>
+      {page.summary && <p class="lead">{page.summary}</p>}
+      <div class="prose"><Prose text={page.body} /></div>
+      {m && <section class="manifesto-block" aria-label={m.title}><h2 class="eyebrow muted">{m.title}</h2><div class="prose"><Prose text={m.body} /></div></section>}
+      <p class="mt-15"><a class="btn btn-primary" href="/contact">Start a conversation</a></p>
+    </> : <><h1 id="h">About</h1><p class="lead" role="status">{temporarilyUnavailable ? 'About content is temporarily unavailable. Please try again shortly.' : 'The About page is being prepared. Please check back soon.'}</p><p class="mt-15"><a class="btn btn-primary" href="/contact">Contact HAMXELL</a></p></>}
+  </section>
+  <div class="photo-portrait"><Photo name="about-portrait" alt="Portrait of the founder" ratio="4 / 5" /></div>
+  <div class="photo-set">
+    <Photo name="about-work-01" alt="Working at a laptop in an office" fallback="/images/about-at-work.webp" />
+    <Photo name="about-work-02" alt="A phone showing a Hamxell page, resting on a laptop" fallback="/images/about-mobile.webp" />
+    <Photo name="about-work-03" alt="Code on a laptop screen" fallback="/images/about-code.webp" />
+    <Photo name="about-work-04" alt="Workspace" />
+    <Photo name="about-work-05" alt="Work in progress" />
+    <Photo name="about-work-06" alt="Behind the scenes" />
+  </div>
+</Base>

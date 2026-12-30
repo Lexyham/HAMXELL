@@ -1,0 +1,47 @@
+---
+const { projects = [] } = Astro.props;
+const own = Object.values(import.meta.glob('../assets/photos/*.{jpg,jpeg,png,webp}', { eager: true, query: '?url', import: 'default' }));
+const stock = ['workspace-wide', 'about-code', 'about-mobile', 'about-at-work'].map((n) => `/images/${n}.webp`);
+const pool = [...projects.map((project) => project.coverUrl).filter(Boolean), ...own, ...stock];
+const tiles = Array.from({ length: 6 }, (_, i) => pool[i % pool.length]);
+const rows = [pool.slice(0, 6), [...pool.slice(0, 6)].reverse()];
+---
+<section class="collage" aria-labelledby="collage-h">
+  <h2 id="collage-h">Built across one ecosystem</h2>
+  {tiles.map((src, i) => <img class={`tile tile-${i + 1}`} src={src} alt="" width="640" height="400" loading="lazy" />)}
+  <a class="btn" href="/projects">See all projects</a>
+</section>
+<div class="reel" aria-hidden="true">
+  {rows.map((row) => (
+    <div class="reel-run">{[...row, ...row].map((src) => <img src={src} alt="" width="640" height="400" loading="lazy" />)}</div>
+  ))}
+</div>
+<style>
+  .collage { position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1.5rem; min-height: 120vh; overflow: clip; text-align: center; }
+  h2 { font-size: clamp(2.4rem, 8vw, 5.5rem); line-height: 1; max-width: 10ch; z-index: 1; text-wrap: balance; }
+  .btn { z-index: 1; }
+  .tile { position: absolute; height: auto; object-fit: cover; aspect-ratio: 8 / 5; border-radius: var(--radius-md); --d: 6rem; }
+  .tile-1 { width: 34%; top: 6%; left: 2%; }
+  .tile-2 { width: 22%; top: 3%; right: 8%; --d: 14rem; }
+  .tile-3 { width: 18%; top: 36%; right: -3%; --d: 9rem; }
+  .tile-4 { width: 20%; bottom: 30%; left: -4%; --d: 16rem; }
+  .tile-5 { width: 36%; bottom: 5%; right: 5%; }
+  .tile-6 { width: 26%; bottom: 2%; left: 9%; --d: 11rem; }
+  @media (max-width: 760px) { .collage { min-height: 100vh; } .tile-1, .tile-5 { width: 72%; } .tile-2, .tile-6 { width: 56%; } .tile-3, .tile-4 { width: 44%; } .tile-1 { top: 12%; } .tile-5 { bottom: 14%; } }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      :global(html:not([data-motion="REDUCED"])) .tile { animation: drift linear both; animation-timeline: view(); }
+    }
+  }
+  @keyframes drift { from { translate: 0 var(--d); scale: .85; } to { translate: 0 calc(var(--d) * -1); scale: 1.05; } }
+  .tile, .reel img { transition: rotate .35s, filter .35s; }
+  .tile:hover, .tile:active, .reel img:hover, .reel img:active { rotate: -3deg; filter: brightness(1.18) saturate(1.3); z-index: 2; }
+  .reel { display: grid; gap: .75rem; overflow: clip; padding-block: 1.5rem; }
+  .reel-run { display: flex; width: max-content; animation: reel 30s linear infinite; }
+  .reel-run:nth-child(2) { animation-direction: reverse; }
+  .reel-run:active { animation-play-state: paused; }
+  .reel img { width: clamp(180px, 56vw, 340px); aspect-ratio: 8 / 5; height: auto; object-fit: cover; margin-right: .75rem; border-radius: var(--radius-md); }
+  @keyframes reel { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .reel-run { animation: none; } .tile, .reel img { transition: none; } }
+  :global(html[data-motion="REDUCED"]) .reel-run { animation: none; }
+</style>

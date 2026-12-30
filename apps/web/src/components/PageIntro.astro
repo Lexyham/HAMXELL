@@ -1,0 +1,10 @@
+---
+const { path } = Astro.props;
+const pages = { '/projects': 'Work', '/about': 'Studio', '/capabilities': 'Services', '/lab': 'Lab', '/contact': 'Hello' };
+const word = pages[path];
+const image = { '/about': 'about-collage-01', '/capabilities': 'about-collage-02', '/lab': 'about-collage-03', '/contact': 'about-collage-02' }[path] ?? 'home-editorial-01';
+---
+{word && <div class="hx-intro" aria-hidden="true">
+  <p>{[...word].map((c, i) => <span style={`--i:${i}`}>{c}</span>)}</p>
+  {!['/about', '/capabilities'].includes(path) && <img src={`/placeholders/${image}-placeholder.svg`} alt="" width="1600" height="900" />}
+</div>}

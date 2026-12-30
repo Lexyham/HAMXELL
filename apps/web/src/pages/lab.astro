@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import CollectionEmpty from '../components/CollectionEmpty.astro';
+import ContextStrip from '../components/ContextStrip.astro';
+import InquiryDrawer from '../components/InquiryDrawer.astro';
+import { api, recentUpdates } from '../lib/api.js';
+const cursor = Astro.url.searchParams.get('cursor') ?? '';
+const { status, body } = await api('/api/v1/projects?' + new URLSearchParams({ experimental: 'true', limit: '12', sort: 'updated', ...(cursor ? { cursor } : {}) }), Astro.request);
+if (status >= 500) Astro.response.status = 503;
+const data = body?.data ?? { items: [], total: 0, nextCursor: null };
+const updates = await recentUpdates(Astro.request);
+const next = data.nextCursor ? '?' + new URLSearchParams({ cursor: data.nextCursor }) : null;
+---
+<Base title="Lab — HAMXELL" description="Experiments and prototypes. Not finished products.">
+  <section class="section page-intro" data-section-reveal aria-labelledby="h">
+    <p class="eyebrow muted">Experiments & prototypes</p><h1 id="h" class="title-xl">The Lab</h1>
+    <p class="callout callout-warning" role="note">Everything here is an experiment or prototype. Expect rough edges; nothing is presented as a finished product.</p>
+    {data.items.length ? <ul class="grid mt-1">{data.items.map((p) => <ProjectCard p={p} />)}</ul> : status >= 500 ? <p class="muted mt-1" role="status">The lab is temporarily unavailable.</p> : <CollectionEmpty label="Experiments & prototypes" count="00 projects" title="No experiments public right now" message="The Lab is quiet for now. Browse the public collection while new experiments take shape." actionHref="/projects" actionLabel="Explore projects" />}
+    {next && <p class="mt-15"><a class="btn" href={next}>More experiments</a></p>}
+    <ContextStrip updates={updates} />
+  </section>
+  <InquiryDrawer />
+</Base>

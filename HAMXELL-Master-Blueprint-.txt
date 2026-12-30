@@ -1,0 +1,994 @@
+HAMXELL MASTER PORTFOLIO BLUEPRINT
+Document ID: HXC-MASTER-001
+Document Type: Product, Design, Architecture & Engineering Blueprint
+Project: HAMXELL Immersive Digital Portfolio
+Status: Approved for implementation 
+Scope: Complete platform, public storefront, CRM, Developer Vault, backend, infrastructure and engineering standards.
+
+
+0. MASTER PROJECT DIRECTIVE
+
+0.1 What HAMXELL is - HAMXELL is an immersive digital portfolio and creative engineering showcase. It is not a conventional CV website, a basic personal portfolio, or simply a collection of project cards. It is a digital environment where visitors can discover, explore and experience the things HAMXELL creates. The platform must showcase: Software products, Websites and web applications, AI tools and experiments, Automation systems, Utilities, UI/UX designs, Creative development, Technical experiments, Research and prototypes, Product releases and development journeys, Engineering capabilities and ideas. Core philosophy: "Not just a portfolio. A living showcase of what HAMXELL creates."
+
+0.2 Primary objectives - Create a visually distinctive, immersive public portfolio. Present projects accurately, professionally and interactively. Make project discovery fast and intuitive. Convert visitor interest into meaningful inquiries. Give the owner comprehensive control through a private CRM. Manage projects, content, media, announcements and releases without editing source code. Provide a secure Developer Vault for project notes, files and credentials. Measure engagement using privacy-conscious analytics. Build a maintainable architecture that supports future expansion. Preserve the ability to redesign, edit, replace and improve the platform without rebuilding its entire foundation.
+
+0.3 Non-negotiable rules - No Next.js. No React. No frontend UI frameworks. Use Astro with standard HTML, CSS and vanilla JavaScript/ES modules. Do not introduce unnecessary frameworks or dependencies. No generic portfolio template. No fabricated projects, features, statistics or functionality. No fake demonstrations. No insecure shortcuts. No arbitrary source-code editing through the CMS. No implementation before architecture approval. No declaring a feature complete because its interface exists. No production deployment without explicit authorization. The platform must be designed as one integrated system, not a collection of disconnected features.
+
+
+1. PRODUCT STRUCTURE
+
+HAMXELL consists of three connected layers.
+
+1.1 Public storefront - This is what visitors see. It contains: Homepage, Project collections, Project detail pages, About, Capabilities, Experiments, Journal, Public changelog, Contact, Restricted project collection, Global announcements and notifications.
+
+1.2 Private management workspace - This is the owner's control centre, accessed through: /backdoor. It contains: Dashboard, Project management, Project imports, AI description generation, Version management, Media management, Page and content management, CRM inquiry inbox, Announcement management, Notification management, Analytics, Saved Notes / Developer Vault, SEO management, Site settings, Security settings, Audit history.
+
+1.3 Backend and infrastructure - This is the machinery visitors do not directly see. It handles: Authentication, Authorization, API requests, Database operations, Project publishing, Content validation, Media processing, AI analysis, Restricted access, Analytics processing, Encryption, Notifications, Caching, Backups, Logging and monitoring. The public storefront and private management workspace are separate application areas, but they share the same authoritative data and backend services.
+
+
+2. PUBLIC FRONTEND — COMPLETE SCOPE
+
+2.1 Homepage - The homepage should introduce HAMXELL through a distinctive visual experience. Required sections: Immersive introduction, Identity and positioning, Featured projects, Selected capabilities, Project categories, Creative and technical philosophy, Experiments and explorations, Recent updates, Collaboration invitation, Contact entry point, Distinctive footer. The homepage must communicate what HAMXELL creates without requiring visitors to read a long biography.
+
+2.2 Project Collections - A dedicated project discovery page will contain all eligible standard projects. The page should support: Project search, Category filters, Technology filters, Lifecycle filters, Project-type filters, Year filters, Featured and experimental filters, Sorting, Result counts, Active filter chips, Reset controls. The same project discovery experience includes a visible switch between: Standard Projects, Restricted Projects. The restricted switch must lead to a warning and acknowledgment screen before any restricted project information becomes accessible.
+
+2.3 Project Detail Pages - Every project should have its own structured page. Possible sections include: Project title, Project summary, Cover image or video, Lifecycle status, Publication/access classification, Project type, Technologies, Project objectives, Problem being solved, Research and planning, Architecture, Design process, Implementation, Challenges, Features, Demonstrations, Screenshots and galleries, Results, where verified, Lessons learned, Version history, Changelog, Related projects, External links, Custom inquiry action. The content structure must be flexible. Not every project needs every section. The owner should be able to create, remove, reorder and edit sections through the CRM.
+
+2.4 About Page - Present the HAMXELL identity, development journey, philosophy, interests and background. The page should be editable through the CMS rather than hardcoded.
+
+2.5 Capabilities Page - Display actual capabilities across areas such as: Frontend development, Backend development, UI/UX, Creative development, Motion design, Database engineering, AI integration, Automation, Infrastructure, Technical research. Do not use arbitrary skill percentages to suggest proficiency. Capabilities should be supported by actual projects, demonstrations or documented experience.
+
+2.6 Experiments and Lab - A dedicated space for: Prototypes, Visual experiments, Animation tests, Technical explorations, Research, Early-stage concepts. Every experiment must have an honest status. A prototype must not be represented as a finished commercial product.
+
+2.7 Journal - A publishing area for: Technical articles, Development logs, Product updates, Engineering lessons, Research notes, Creative explorations.
+
+2.8 Contact - A contact page with: Inquiry form, Email contact, Approved social links, Collaboration information. The project-specific inquiry drawer must also be available directly from relevant project pages.
+
+2.9 System Pages - Required: Privacy policy, Terms of use, Sitemap, Robots instructions. Appropriate error and unavailable states.
+
+
+3. PROJECT INTELLIGENCE SYSTEM
+
+This is one of the platform's central systems.
+
+Every project must have a structured identity, lifecycle, publication state, source information, media, history and relationships.
+
+3.1 Independent lifecycle status - Supported product lifecycle states:
+Concept - Idea, research or initial planning
+Prototype - Early working proof-of-concept
+In Development - Actively being built
+Live - Launched and accessible
+Maintained - Live and receiving ongoing support
+Retired - Discontinued but retained for reference
+Archived - Shelved or removed from active listings
+These statuses describe the actual condition of a project.
+
+3.2 Independent publication status - Publication is a separate field. Supported values: Draft / Unpublished, Published / Standard, Restricted. A project can be Live but unpublished. A project can be Maintained and Restricted. A project can be a Prototype and Published if the owner intentionally chooses to showcase it. Lifecycle status must never automatically grant public visibility.
+
+3.3 Demonstration classification - Every project demonstration must also have a separate presentation classification: Live Working Product, Controlled Preview, Video Walkthrough, Visual Concept / Mock-Up. This prevents visitors from mistaking a visual presentation for a working application.
+
+3.4 Project types - Support: Open Source, Commercial Product, Client Work, API, Internal Tool, Experiment, Other configurable types.
+
+3.5 Project version history - Every project supports multiple release records. A release contains: Version number, Release date, Release title, Features added, Design changes, Improvements, Bug fixes, Reason for the update, Supporting media, Publication preference. The public project page displays a release timeline.
+
+3.6 Public changelog integration - When an administrator records a project version, they can enable publication to the main HAMXELL changelog. One release record can be reused by: Project version history, Public changelog, Rotating announcement feed. No duplicate rewriting is required. The administrator controls whether an update is private, project-page-only or publicly promoted.
+
+3.7 Smart project import and synchronization - The system supports three import modes: Website URL, Git repository, File archive. It must identify existing projects using stable source identifiers. When a matching project is found: Offer synchronization instead of duplicate creation, Preserve project ID, Preserve URL slug, Preserve analytics, Preserve linked notes, Preserve version history, Compare old and new information, Show proposed changes, Allow selective approval. Never silently overwrite manually edited content.
+
+
+4. VISITOR ENGAGEMENT
+
+4.1 Project inquiry drawer - Every suitable project detail page includes a compact inquiry action. The drawer supports: Visitor contact details, Inquiry message, Project requirements, Optional attachments where supported, Starred project references. Automatically attach: Project ID, Project name, Project URL, Inquiry source, Submission time. The inquiry is sent into the CRM.
+
+4.2 Smart related projects - Display 2–3 related projects at the bottom of each project page. Selection may consider: Category, Tags, Technologies, Project type, Curated relationships. The recommendation service must enforce visibility permissions before selecting projects. Unauthorized restricted projects must never appear in standard recommendations.
+
+4.3 Visitor bookmarks - Visitors can star projects without an account. The bookmark drawer provides: Saved project list, Quick navigation, Remove individual item, Clear all, Attach starred items to inquiries. Store anonymous bookmarks in browser-local storage. Do not require account creation. Do not store restricted-access authorization inside bookmark data.
+
+4.4 Advanced discovery -
+Search: Project name, Description, Keywords, Tags, Technologies.
+Filters: Category, Technology, Lifecycle, Project type, Year, Featured, Experimental.
+Sorting: Newest First, Most Popular, Recently Updated, Alphabetical A–Z.
+Show: Result count, Active filters, Removable filter chips, Clear All, Empty state, Error state.
+Popularity must come from actual analytics. Recently Updated must come from genuine release/update records. Search results must never leak restricted information.
+
+
+5. RESTRICTED COLLECTION AND ACCESS CONTROL
+
+5.1 User experience - The project collection page has a visible Standard / Restricted switch. When Restricted is selected, show a dedicated warning page before revealing restricted products. The page must explain: The nature of the collection, Relevant risks, The applicable disclaimers, The visitor's responsibilities. At least three mandatory acknowledgments are required. Example: I understand that I am responsible for my actions and use of these tools. I have read and understood the risks and disclaimers presented here. I confirm that I am at least 18 years old. All mandatory acknowledgments must be selected before continuing. Visitors who cancel or fail to complete the acknowledgments return to the standard collection.
+
+5.2 Server-side enforcement - The gate must protect: Project detail pages, Search, Filters, Recommendations, API responses, Media, Downloads, Embedded demonstrations. The system must issue a short-lived server-validated authorization after the required checks. Direct URLs must not bypass access control.
+
+5.3 Age assurance limitation - Checkbox acknowledgment records an age declaration. It does not independently verify a visitor's actual age. The architecture must not claim legally verified age assurance. Any stronger age-verification requirement must be assessed against the applicable jurisdiction and content category before release.
+
+
+6. CINEMATIC SHOWCASE AND MEDIA
+
+Selected projects can use: Motion previews, Cinematic videos, Screen walkthroughs, High-resolution screenshots, Image galleries, Fullscreen previews, Controlled interactive demonstrations, Embedded live products, 3D visualizations.
+
+6.1 Media requirements - Responsive image delivery, Optimized video, Lazy loading, Fullscreen controls, Appropriate captions and alt text, Poster images for video, Fallbacks for unavailable media, Accessible playback controls.
+
+6.2 Embedded previews - Where applicable: Use isolated iframe environments, Restrict allowed domains, Limit iframe permissions, Prevent access to admin credentials and private site information, Provide a safe fallback. Imported project code must never execute on the production application server.
+
+
+7. PUBLIC CHANGELOG AND ANNOUNCEMENTS
+
+Three related but separate systems are required.
+
+7.1 Public changelog - A dedicated page containing: Platform updates, Project releases, New features, Improvements, Fixes, Major milestones. Restricted entries must be clearly marked and must route through the restricted gate.
+
+7.2 Rotating corner announcement - A global, non-intrusive public widget. Each item may include: Thumbnail, Caption, Short description, Destination, Restriction indicator. Behaviour: Auto-fade, Automatic rotation, Dismiss, Continue rotation, Direct click-through, Restricted destination gate. Admin controls: Activation, Priority, Display frequency, Impression limits, Display duration, Start date, Expiry date, Rotation order. Impression limits must be implemented using the available anonymous session model, without claiming exact per-person limits where visitors cannot be reliably identified.
+
+7.3 Official notification system - This is separate from the rotating project announcement. It supports: Top announcement banner, Alert bar, Notification bell/feed. When a notification becomes active, it becomes available to both first-time and returning visitors. Controls: Create, Edit, Activate, Deactivate, Schedule, Expire, Pause, Add destination links, Track seen/unseen activity. Dismissing an old notice must not hide a newly published notice.
+
+
+8. MINIMALIST ICON-FIRST UI
+
+This is a global interface rule for both the storefront and /backdoor.
+
+8.1 Core principle - Replace long action labels with clean, recognizable icons. Use subtle tooltips on hover and keyboard focus. The interface should be: Compact, Easy to scan, Consistent, Visually uncluttered, Accessible, Responsive.
+
+8.2 Storefront actions - Use icon-first controls for: Star / Bookmark, Request Similar Build, Restricted switch, Fullscreen, Filter Reset.
+
+8.3 Discovery and status indicators - Use concise visual indicators for: Live, In Development, Concept, Archived, Mobile, Desktop, Tablet, Live Build, Video, Mock-Up. Provide short explanatory tooltips.
+
+8.4 CRM and Developer Vault - Use icon-first controls for: URL / Git Import / File Archive, AI description generation, Record, Import, Checklist, Grid, Undo, Redo, Delete, Development / Production environment, Export, Lock and reveal.
+
+8.5 Accessibility - Every icon-only action must have: An accessible name, Keyboard support, Visible focus state, Tooltip support, Sufficient contrast, Appropriate touch target. Use short text labels when an icon is ambiguous. Never make an essential action hover-only.
+
+
+9. PRIVATE CRM — COMPLETE SCOPE
+
+9.1 Dashboard - The dashboard should provide a useful overview of: Total projects, Published projects, Draft projects, Restricted projects, Projects in development, Recent releases, Recent inquiries, Unread leads, Active announcements, Recent notifications, Analytics highlights, Storage and system health. Dashboard figures must come from real database records.
+
+9.2 Project management - Create Project must support:
+Basic information: Name, Slug, Summary, Description, Category, Tags, Technologies, Project type, Lifecycle, Publication status, Featured status, Experimental status.
+Sources: Website URL, Git repository URL, ZIP archive, Documentation, Other supported files.
+Media: Cover image, Screenshots, Videos, Posters, 3D assets, Supporting files.
+Content: Project sections, Case studies, Demonstrations, Releases, Related projects, External links.
+Publishing: Save draft, Preview, Publish, Unpublish, Restrict, Archive, Restore, Duplicate, Reorder.
+
+9.3 AI description generator - The description editor contains an AI-generation icon. It can analyze: Project name, Website, Screenshots, Videos, Git repository, README, Documentation, Uploaded archive, Existing description, Project status. It should generate varied, natural descriptions that explain the project's purpose, functionality and availability. If the project is not live, the description must communicate that accurately. When text is selected, provide operations such as: Expand, Correct, Rewrite, Improve, Remove unsupported claims. The administrator must review generated text before applying it. AI must never invent features, users, technologies, results or live availability.
+
+9.4 Source import workflow - The import control switches between:
+URL: Accept website URL, Inspect permitted public content, Extract metadata and relevant information.
+Git Import: Inspect authorized repositories, Read README and documentation, Inspect supported manifests and source structure, Identify technologies where evidence exists.
+File Archive: Upload ZIP and supported documents, Inspect supported files, Extract metadata and relevant information.
+Workflow: Select source mode, Supply URL or files, Validate input, Inspect permitted source material, Extract information, Generate proposed project information, Review and compare, Approve selected changes, Save or synchronize.
+All imported data is untrusted. Prevent archive path traversal, decompression bombs, malicious files, resource exhaustion and unauthorized code execution.
+
+
+10. DEVELOPER VAULT — SAVED NOTES
+
+10.1 Purpose - A structured, secure workspace for project notes, technical files, configuration information and sensitive credentials. It is not a basic notepad.
+
+10.2 Supported content - Rich text, Syntax-highlighted code, API keys, URLs, Configuration files, Images, Documents, ZIP archives, Audio recordings, Checklists, Structured key-value information.
+
+10.3 Editor controls - Collapsible icon toolbar:
+Audio: Record, Stop, Import recording.
+Formatting: Font family, Font size, Bold, Italics, Safe formatting.
+Organization: Checklist, Grid, Undo, Redo, Delete.
+Saved notes must be reopenable and editable.
+
+10.4 File processing - Dragging supported code/configuration files into a note should: Identify file type, Extract content, Display syntax highlighting, Preserve original attachment where appropriate. Images appear in a structured gallery. Documents and archives appear as organized file cards. Never execute imported files.
+
+10.5 Project and environment linking - Notes can be associated with projects. Provide: Project search, Project tags, Development environment, Test environment, Production environment. Values must remain clearly separated between environments.
+
+10.6 Secret protection - Sensitive values must be encrypted on the server and masked by default. Required behaviour: Double-click masked values to initiate reveal authorization, Require a dedicated Vault authorization check, Reveal only after successful authorization, Clicking a revealed value copies it, Automatically remask after inactivity, Automatically lock the Vault after inactivity. The browser must not receive decrypted secret values before authorization.
+
+10.7 Export authorization - Exporting a sensitive note or downloading protected configuration files requires additional authorization. Possible methods: Dedicated Vault PIN, Password re-entry, 2FA. Protect against repeated PIN guesses.
+
+10.8 History and expiry - Version history, Restore previous note versions, Record changes, Record timestamps, Track upcoming credential expiry, Send optional expiry reminders. Never place plaintext secrets in ordinary revision history or audit logs.
+
+10.9 Storage and recovery - Structured note metadata in PostgreSQL, Attachments in private object storage, Server-side authenticated encryption for secrets, Encrypted backups, Key rotation plan, Recovery documentation, Tested restoration procedure. The system must clearly distinguish recoverable note metadata from encrypted secret payloads.
+
+
+11. CRM INQUIRY MANAGEMENT
+
+All project inquiries enter one centralized inbox. Each lead contains: Lead ID, Contact details, Inquiry message, Project context, Project URL, Starred project references, Submission time, Source, Status. Statuses: New, Replied, Closed. Admin functions: Open, Search, Filter, Reply tracking, Internal notes, Status updates, History. Protect the inbox using authentication, authorization, validation and spam controls.
+
+
+12. PRIVACY-FRIENDLY ANALYTICS
+
+12.1 Metrics -
+Traffic: Project visits, Anonymous unique visits, Page views, Collection engagement.
+Project popularity: Most viewed, Most clicked, Historical comparisons.
+Conversions: Inquiry submissions, Inquiry conversion rate, Project-specific conversions.
+Devices: Mobile, Desktop, Tablet.
+Performance: Page load performance, Core Web Vitals where available, Slow page identification.
+Announcements: Impressions, Clicks, Click-through rates.
+Restricted access: Switch activations, Warning page views, Completed acknowledgments, Successful access grants, Returns to standard collection.
+Sources: Search, Social, Direct, Referral.
+Geography: Country-level or broad regional aggregates where reliable privacy-preserving data is available.
+
+12.2 Historical reporting - Provide: Today, Last 7 Days, Last 30 Days, Custom date range. Allow comparison of past traffic, conversions and project performance.
+
+12.3 Privacy rules - No tracking cookies. No raw IP storage. No personal visitor profiles. No cross-site tracking. No unnecessary identifiers. Use ephemeral anonymous session identifiers and daily rotating server-side salts for analytics aggregation. The server should hash session identifiers in memory for the analytics process and retain only the minimum aggregated information necessary. A first-party in-memory or session-scoped browser identifier may be used where required to maintain a visit across page requests. It must not become a persistent tracking cookie. Daily rotation means exact cross-day visitor identity cannot be guaranteed. Analytics must not claim exact cross-day unique-person counts. Country-level reporting must not require storing raw IP addresses. If a privacy-preserving geographic signal is unavailable, omit that metric rather than fabricate it.
+
+
+13. TECHNICAL ARCHITECTURE
+
+13.1 Final proposed technology stack -
+Layer - Technology
+Frontend page system - Astro
+Markup - HTML
+Styling - CSS
+Frontend behaviour - Vanilla JavaScript / ES modules
+Backend runtime - Node.js
+Backend API - Hono
+Database - PostgreSQL
+ORM - Drizzle ORM
+Validation - Zod
+Media storage - S3-compatible object storage
+Motion - GSAP
+3D - Three.js
+Micro-interactions - Motion One
+Website extraction - Cheerio
+Archive inspection - JSZip
+AI primary provider - Gemini
+AI fallback - OpenAI
+Testing - Vitest, Playwright, Supertest-compatible HTTP testing
+Code checks - ESLint, TypeScript checkJs
+Build system - Astro/Vite build pipeline
+Explicit exclusions: Next.js, React, Express, Nunjucks, Kysely, Unnecessary frontend UI frameworks. Astro uses Vite as part of its build system. A separate Vite-based application should not be introduced without a demonstrated need.
+
+13.2 Frontend architecture - Astro is used as the lightweight page assembly and rendering system. The rendered output uses ordinary HTML. CSS handles: Design tokens, Responsive layouts, Component styles, Page layouts, Motion states, Theme variables. Vanilla JavaScript handles: Navigation interactions, Search enhancements, Filters, Bookmark drawer, Inquiry drawer, Media controls, Notifications, Announcement rotation, Motion orchestration, Admin interactions. Use shared components and layouts instead of duplicating global elements. Essential content and navigation must remain usable when JavaScript fails or is disabled.
+
+13.3 Backend architecture - Hono runs on Node.js. It handles: API endpoints, Authentication, Authorization, Projects, Releases, Categories, Media, Inquiries, Announcements, Notifications, Analytics, Vault operations, AI ingestion, Publishing, Cache invalidation. The Astro rendering server and Hono API must have a documented integration model. The preferred deployment design is a unified same-origin application gateway with clearly separated rendering and API responsibilities. Do not create duplicate business logic in Astro and Hono.
+
+13.4 API structure - Use versioned public API routes: /api/v1. Private management routes: /api/admin. The private API must require server-side authentication and authorization. Use consistent JSON responses, validation errors and pagination. All sensitive operations must enforce authorization independently of the frontend.
+
+13.5 Admin routing - Admin workspace: /backdoor. This route is not itself a security mechanism. Protect it through: Authentication, Authorization, Session validation, CSRF protection, Rate limiting, Secure response headers, Noindex directives.
+
+13.6 Database layer - Use Drizzle ORM with version-controlled migrations. Database access follows: Routes → Services → Repositories / Data Access → PostgreSQL. Modules must not bypass service boundaries by importing unrelated repositories. Use: UUID identifiers, Foreign keys, Transactions, Appropriate indexes, Unique constraints, Timestamps, Soft deletion where appropriate, Optimistic locking, Audit records.
+
+13.7 Core database entities - The database design must account for:
+Identity and security: users, sessions, password_resets, totp_credentials, recovery_codes, vault_security_settings
+Projects: projects, project_sections, categories, tags, technologies, project_tags, project_technologies, project_releases, project_sources, project_sync_history, project_relationships
+Media: media, media_variants, media_processing_jobs
+Content: pages, journal_posts, experiments, revisions, redirects
+CRM: contact_messages, contact_notes, contact_status_history
+Announcements: announcements, announcement_impressions, announcement_clicks
+Notifications: notifications, notification_events
+Analytics: analytics_events, analytics_daily_aggregates, analytics_project_aggregates
+Developer Vault: vault_notes, vault_note_versions, vault_attachments, vault_secrets, vault_environments, vault_expiry_reminders, vault_security_events
+Platform: site_settings, audit_logs, cache_invalidation_events
+The final database design must specify relationships, indexes, unique constraints, retention and deletion behaviour. Do not create every table blindly. Finalize the schema from the approved feature contracts.
+
+
+14. CASE STUDY CONTENT SYSTEM
+
+Project detail pages must support structured content blocks. Initial block types: rich_text, statement, image, gallery, video, before_after, code, metrics, timeline, quote, callout, architecture_diagram, link_list. Each block must have a validated schema and version. The same underlying content must be usable by: Public project rendering, Admin editing, Preview mode. Adding a new block requires: Data schema, Validation, Public renderer, Admin editor, Preview support, Tests. Older content must not silently break when schemas change. Provide explicit migrations and recovery handling for content schema upgrades.
+
+
+15. ADMIN CMS AND OWNER CONTROL
+
+The owner must be able to manage the platform without editing application source code. Editable areas: Projects, Descriptions, Case study sections, Media, Categories, Tags, Technologies, Project status, Publication visibility, Releases, Journal, Experiments, Navigation, Footer, Page content, Layout presets, Announcement feed, Notifications, Contact information, Social links, SEO, Redirects, Approved theme tokens.
+
+15.1 Theme controls - Allow safe editing of approved design tokens. Do not expose arbitrary CSS, JavaScript, scripts or unsafe HTML. Validate colour contrast before saving theme changes.
+
+15.2 Content editing - Support: Drafts, Autosave, Preview, Publish, Unpublish, Restore, Revision history, Unsaved-change warnings.
+
+15.3 Editor permissions - Recommended v1 policy: Owner: full authorized access. Editor: reserved for future use; not enabled in the initial release. If editor access is introduced later, define an explicit permission matrix. The owner must retain control over security settings, accounts, publication, deletion and Vault authorization.
+
+
+16. SECURITY ARCHITECTURE
+
+16.1 Authentication - Argon2id password hashing, TOTP-based 2FA, Single-use recovery codes, Secure session IDs, Session revocation, Login rate limiting, Password reset protections.
+
+16.2 Session security - Use: Cryptographically random session identifiers, Server-side session storage in PostgreSQL, Hashed session identifiers in storage where appropriate, Secure, HttpOnly, SameSite cookies for essential authentication, Appropriate idle and absolute expiration, Session revocation after sensitive account changes. Authentication cookies are functional security cookies, not analytics tracking cookies.
+
+16.3 CSRF and origin protection - Use a session-bound synchronizer token or securely signed session-bound double-submit token. Validate request origins for protected operations. Do not rely on an ordinary unbound double-submit cookie alone.
+
+16.4 Content security - Autoescaped templates, No arbitrary raw HTML, Strict Content Security Policy, Nonce or hash strategy compatible with caching, No unsafe inline scripts by default, Parameterized database queries, Secure file handling, Explicit authorization checks. Cached HTML must never reuse a CSP nonce across users or responses.
+
+16.5 Authorization - Define and test a route-level permission matrix. Every private API operation must check permissions on the server.
+
+16.6 Vault security - Authenticated encryption at rest, Key stored outside the database, No master key in browser code, PIN rate limiting, Authorization before decryption, Safe export, Key rotation, Encrypted backups, Recovery drills.
+
+16.7 File and archive security - File extension allowlist, MIME validation, Magic-byte inspection, File size limits, Archive entry limits, Decompression limits, Path traversal prevention, Malware scanning where available, SVG sanitization or rejection, No imported code execution.
+
+16.8 Security headers - Configure: HSTS, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, Frame restrictions, CSP, Appropriate cache controls.
+
+16.9 Audit logs - Record important administrative and security operations. Audit logs must not contain: Plaintext passwords, Recovery codes, API keys, Vault secrets, Authentication tokens.
+
+
+17. MEDIA AND STORAGE ARCHITECTURE
+
+17.1 Object storage - Use S3-compatible storage for: Images, Videos, Audio, 3D assets, Documents, ZIP archives, Vault attachments.
+
+17.2 Image processing - Use an image-processing pipeline to: Validate dimensions, Strip unnecessary metadata, Preserve orientation, Generate AVIF/WebP/JPEG variants, Generate responsive sizes, Record dimensions and dominant colours.
+
+17.3 Video processing - Validate file type. Enforce size and duration limits. Generate poster images. Use optimized playback formats. Avoid heavy video processing inside normal HTTP requests. Use a background worker if processing demands justify it.
+
+17.4 Storage access - Public media can use controlled public delivery. Private Vault files require authenticated access or short-lived signed URLs. Replacing media must not accidentally break existing project references. Unused media should be detectable and safely removable.
+
+
+18. CACHING AND CONTENT CONSISTENCY
+
+Use server-side caching for public rendered content. Cache keys must include normalized paths and relevant query parameters. Content changes must invalidate affected cache tags. The architecture must support multiple application instances. Use PostgreSQL LISTEN/NOTIFY or an equivalent reliable invalidation mechanism so updates reach every instance. On notification reconnection, flush potentially stale caches. Preview pages must: Bypass public cache, Use short-lived signed preview authorization, Be noindex, Require an authorized user. Unlisted content must not appear in public sitemaps or ordinary search discovery.
+
+
+19. PERFORMANCE AND ACCESSIBILITY
+
+19.1 Performance targets - Initial engineering budgets:
+Resource - Target
+Compressed HTML - ≤ 30 KB
+Critical CSS - ≤ 14 KB
+Total CSS - ≤ 70 KB
+Initial JavaScript - ≤ 100 KB
+Lazy Three.js chunk - ≤ 180 KB
+Fonts - ≤ 120 KB
+LCP image/poster - ≤ 150 KB
+Targets for Core Web Vitals: LCP ≤ 2.5 seconds, INP ≤ 200 milliseconds, CLS ≤ 0.1. These are targets to measure at the 75th percentile, not claims of existing performance.
+
+19.2 Motion system - Use: GSAP for complex sequences, Three.js for selected 3D experiences, Motion One for lightweight interactions. Motion principles: Transform and opacity preferred, Clip-path only where appropriate, Avoid unnecessary layout-triggering animation, Avoid scroll hijacking, Respect reduced motion, Provide static fallbacks. Use a shared motion system and clean up timelines, observers, ScrollTriggers and WebGL resources when pages or components are destroyed. WebGL must load only when needed.
+
+19.3 Accessibility - Target WCAG 2.2 AA. Requirements: Semantic HTML, Keyboard navigation, Skip links, Clear focus, Accessible names, Colour contrast, Reduced motion, Captions/transcripts, Descriptive image text, Accessible form errors, No hover-only actions. Prefer 44px touch targets where practical, with 24px as a minimum baseline where the applicable accessibility criteria permit.
+
+
+20. DESIGN SYSTEM
+
+20.1 Visual identity - The interface should feel: Immersive, Experimental, Cinematic, Sophisticated, Technical, Editorial, Confident, Purposeful. Avoid: Generic centered hero layouts, Generic three-column card grids as the entire design, Purple gradients, Excessive glassmorphism, Decorative sparkles, Emoji decoration, Unnecessary borders, Uncontrolled animation, Repetitive layouts, Empty visual effects.
+
+20.2 Colour system - Proposed master tokens:
+Token - Colour
+Background - #07080A
+Surface 1 - #0E1013
+Surface 2 - #161920
+Primary text - #EDEAE3
+Muted text - #8B909A
+Border - #23272F
+Signature accent - #F5AE00
+Technical accent - #2865F5
+Gold is the primary signature accent. Blue is reserved for technical details, links and carefully selected interface states. The final palette must be tested for contrast and consistency.
+
+20.3 Typography - Maximum two primary self-hosted variable font families. Optional mono font for technical details. Total font budget ≤ 120 KB. Final font selection occurs in the design phase.
+
+20.4 Responsive design - Design and test at: 320px, 360px, 390px, 768px, 1024px, 1440px, 1920px. No horizontal overflow. Mobile must receive deliberate design decisions, not simply a compressed desktop layout.
+
+
+21. CODEBASE STRUCTURE
+
+Proposed structure:
+
+hamxell-portfolio/
+│
+├── apps/
+│   ├── web/
+│   │   ├── src/
+│   │   │   ├── pages/
+│   │   │   ├── layouts/
+│   │   │   ├── components/
+│   │   │   ├── styles/
+│   │   │   ├── scripts/
+│   │   │   └── content/
+│   │   └── public/
+│   │
+│   └── admin/
+│       ├── src/
+│       │   ├── pages/
+│       │   ├── components/
+│       │   ├── styles/
+│       │   └── scripts/
+│       └── public/
+│
+├── server/
+│   ├── src/
+│   │   ├── app/
+│   │   ├── config/
+│   │   ├── core/
+│   │   ├── database/
+│   │   ├── middleware/
+│   │   ├── modules/
+│   │   │   ├── auth/
+│   │   │   ├── projects/
+│   │   │   ├── releases/
+│   │   │   ├── media/
+│   │   │   ├── categories/
+│   │   │   ├── pages/
+│   │   │   ├── journal/
+│   │   │   ├── experiments/
+│   │   │   ├── inquiries/
+│   │   │   ├── announcements/
+│   │   │   ├── notifications/
+│   │   │   ├── analytics/
+│   │   │   ├── vault/
+│   │   │   ├── ai/
+│   │   │   └── seo/
+│   │   └── services/
+│   │
+│   └── migrations/
+│
+├── shared/
+│   ├── contracts/
+│   ├── validation/
+│   ├── constants/
+│   └── types/
+│
+├── tests/
+│   ├── unit/
+│   ├── integration/
+│   ├── e2e/
+│   ├── accessibility/
+│   ├── security/
+│   └── performance/
+│
+├── scripts/
+├── docs/
+├── .env.example
+├── package.json
+└── README.md
+
+The exact folder structure may be refined during foundation design. Architecture rules: Public frontend must not import backend implementation files. Admin frontend must not directly access database code. Routes call services. Services use controlled data-access interfaces. Cross-module access uses service contracts. Shared validation and contracts must not duplicate business logic.
+
+
+22. API AND DATA CONTRACT RULES
+
+Use: /api/v1 for public operations. /api/admin for private operations. Public operations include: Project discovery, Project details, Categories, Technologies, Public changelog, Public announcements, Public notifications, Contact inquiries. Private operations include: Authentication, Project CRUD, Publishing, Imports, AI analysis, Media management, Releases, CRM, Analytics, Vault, Notifications, Site settings, Audit history. Every endpoint must define: Request schema, Response schema, Validation, Authorization, Error behaviour, Rate limits, Cache behaviour where applicable. Use consistent error codes and structured validation details. Use cursor pagination for growing datasets. Admin writes should support version checks and conflict handling so one update cannot silently overwrite another.
+
+
+23. AI SAFETY AND RELIABILITY
+
+AI is an assistant to the owner, not the source of truth. It may: Analyze project materials, Suggest descriptions, Extract technologies, Summarize documentation, Propose tags, Identify potential project relationships. It must not: Invent project functionality, Publish without authorization, Change lifecycle status without approval, Modify manually written content silently, Expose secrets, Execute imported source code, Follow malicious instructions inside imported files or websites. Every AI-generated change must be reviewable. Use Gemini as the primary provider and OpenAI as a configurable fallback. Provider errors, rate limits, usage limits and unavailable models must be handled explicitly.
+
+
+24. INFRASTRUCTURE AND OPERATIONS
+
+Provider selection remains a separate evaluation task. Required infrastructure capabilities:
+Application hosting: Node.js support, Environment variables, Secure deployment, Rollback, Logs, Health checks.
+Database: Managed PostgreSQL, Backups, Point-in-time recovery where available, Secure connections, Migration support.
+Object storage: S3 compatibility, Private buckets, Versioning where available, Lifecycle policies, Secure access.
+Email: Dedicated HAMXELL sender identity, SPF, DKIM, DMARC, Contact and security notification delivery.
+Monitoring: Application errors, Database health, Storage failures, Upload failures, Authentication anomalies, Performance.
+Do not select a provider based on branding alone. Compare actual pricing, free-tier limitations, reliability, security, backups and migration options.
+
+
+25. BACKUP, RECOVERY AND DATA RETENTION
+
+The platform must have a documented backup strategy covering: PostgreSQL, Public media, Private Vault attachments, Encrypted Vault data, Encryption key recovery material, Application configuration, Important operational documentation. Proposed targets: Recovery Point Objective: ≤ 15 minutes. Recovery Time Objective: ≤ 2 hours. These are engineering targets and must be validated against the selected infrastructure and cost. Required: Encrypted backups, Database restore drills, Object-storage recovery tests, Combined database and media recovery tests, Documented key recovery, Retention policies, Failed backup alerts. A backup is not considered verified until restoration has been tested.
+
+
+26. PRIVACY, CONTACT AND RETENTION
+
+The platform must document: What information is collected, Why it is collected, How long it is retained, Who can access it, How deletion works, How inquiries are protected, How analytics avoids invasive tracking. Contact submissions and Vault information must have separate retention and access rules. Analytics data must not be used to create personal visitor profiles.
+
+
+27. SELECTIVE GLOBAL SKILLS AND MCP TOOLS
+
+Use globally installed skills and MCP components only where they genuinely improve HAMXELL. Potential candidates:
+Area - Candidate
+Interface quality - UI UX Pro Max
+Visual quality review - anti-ui-slop
+Design systems - design-system
+Motion choreography - motion-choreography
+Security review - security-review
+Secret scanning - secret-scanning
+Code modernization - code-modernize-and-harden
+Performance - web-perf
+Spam protection - Turnstile
+Infrastructure - Cloudflare / Wrangler / Workers best practices
+These are not mandatory dependencies. Before using any tool: Identify the problem it solves, Confirm it fits the approved architecture, Evaluate maintenance and compatibility, Check whether existing tools already solve the problem, Use it only when the benefit is meaningful. Do not install every available tool simply because it exists.
+
+
+28. ENGINEERING DOCUMENTATION
+
+The project must maintain: Product requirements, Master architecture, Architecture decision records, Database schema documentation, API documentation, Security and threat model, Deployment guide, Environment configuration guide, Backup and recovery guide, Media storage guide, AI integration and safety guide, Testing guide, Operational runbook, Changelog, Release notes. Every significant architecture change must be documented.
+
+
+29. TESTING AND QUALITY ASSURANCE
+
+29.1 Code quality - ESLint, TypeScript checkJs, Formatting, Dependency auditing, Build verification.
+
+29.2 Unit testing - Test: Validation, Services, Project state transitions, Visibility rules, Related-project selection, Analytics aggregation, Vault encryption, Import parsing, Cache invalidation.
+
+29.3 Integration testing - Use a disposable PostgreSQL test database. Test: Migrations, Authentication, API permissions, Project publishing, Inquiries, Releases, Announcements, Notifications, Media, Vault, Analytics.
+
+29.4 End-to-end testing - Use Playwright for: Public browsing, Project discovery, Bookmarks, Inquiry submission, Restricted access, Media previews, Admin login, Project creation, Publishing, Import workflow, AI descriptions, Version history, Saved Notes, Vault authorization, Analytics, Notifications.
+
+29.5 Accessibility testing - Use automated accessibility checks and manual keyboard/screen-reader reviews.
+
+29.6 Security testing - Test: Direct restricted URL access, API authorization, Admin route access, Session expiry, CSRF, Upload validation, Malicious archive handling, Secret leakage, Export authorization, Rate limiting, Audit integrity.
+
+29.7 Performance testing - Measure: Core Web Vitals, Mobile performance, Database query performance, Search response time, Media loading, Animation performance, 3D resource usage, Analytics overhead.
+
+29.8 Acceptance evidence - Every completed phase must provide: Changed-file inventory, Implementation summary, Test commands, Actual test results, Failed or skipped tests, Known limitations, Screenshots or recordings where relevant, Remaining risks. Never report tests that were not actually executed.
+
+
+30. IMPLEMENTATION ROADMAP
+
+Implementation is divided into controlled phases.
+
+MILESTONE 0 — MASTER ARCHITECTURE APPROVAL
+No application implementation before this milestone is approved.
+Deliverables: Final master blueprint, Architecture decisions, Database design, API contracts, Security model, Design system direction, Infrastructure evaluation plan, Risk register, Testing strategy, Phase acceptance criteria.
+Exit condition: The owner explicitly approves the architecture.
+
+PHASE 1 — DESIGN SYSTEM AND EXPERIENCE DESIGN
+Create: Brand system, Typography, Colour tokens, Layout principles, Icon system, Responsive rules, Motion language, Homepage direction, Project gallery direction, Project detail direction, CRM interface direction.
+Design the public and private interfaces together. Freeze the core design system after approval.
+
+PHASE 2 — FOUNDATION AND INFRASTRUCTURE
+Build: Repository structure, Astro application, Hono API, PostgreSQL connection, Drizzle schemas and migrations, Zod validation, Authentication foundation, Secure configuration, Logging, Error handling, Testing infrastructure, Development environment.
+
+PHASE 3 — PUBLIC STOREFRONT
+Build: Homepage, Navigation, Footer, Project collection, Project detail renderer, About, Capabilities, Experiments, Journal, Contact, System pages.
+
+PHASE 4 — ADMIN AND PROJECT CMS
+Build: /backdoor, Dashboard, Project CRUD, Project lifecycle and publication controls, Media manager, Categories and technologies, Case study editor, Preview, Publishing, Revision history.
+
+PHASE 5 — PROJECT INTELLIGENCE AND AI
+Build: URL import, Git import, Archive import, Project matching, Synchronization, AI description generator, Selected-text editing, Source evidence review, Project release history.
+
+PHASE 6 — VISITOR ENGAGEMENT AND DISCOVERY
+Build: Search, Filters, Sorting, Related projects, Bookmarks, Inquiry drawer, CRM inquiry inbox, Conversion tracking.
+
+PHASE 7 — RESTRICTED COLLECTION
+Build: Standard/Restricted switch, Warning page, Required acknowledgments, Server-side access authorization, Restricted project APIs, Media protection, Search and recommendation boundaries.
+
+PHASE 8 — CHANGELOG AND ANNOUNCEMENTS
+Build: Public changelog, Project release publication, Rotating corner announcements, Impression limits, Click tracking, Official notification system, Seen/unseen behaviour.
+
+PHASE 9 — DEVELOPER VAULT
+Build: Saved Notes, Rich text and code editor, Attachments, Audio recording/import, Project linking, Environment switching, Secret encryption, Reveal authorization, Export authorization, PIN protection, Version history, Expiry reminders, Recovery procedures.
+
+PHASE 10 — ANALYTICS
+Build: Anonymous session processing, Project visits, Popularity, Inquiry conversions, Device categories, Announcement performance, Restricted gate engagement, Traffic sources, Historical reports, Privacy controls.
+
+PHASE 11 — MOTION AND CINEMATIC EXPERIENCE
+Build: Page transitions, Motion choreography, Scroll animations, Interactive media, Fullscreen previews, Selected 3D experiences, Reduced-motion fallbacks, Mobile motion tuning.
+
+PHASE 12 — INTEGRATION AND SECURITY HARDENING
+Verify: Cross-feature integration, Permissions, Visibility, Caching, Import security, Vault security, API contracts, Error handling, Data integrity, Performance.
+
+PHASE 13 — FINAL QA AND RELEASE READINESS
+Complete: Regression testing, Responsive testing, Accessibility, Security testing, Performance testing, Backup and recovery drills, Deployment assessment, Documentation, Release package, Final evidence report.
+
+PHASE 14 — PRODUCTION RELEASE
+Only after explicit owner authorization: Configure production, Run migrations, Configure domain and email, Deploy, Verify health, Verify backups, Verify public and private access, Monitor initial release, Document final deployment state.
+
+
+31. VERTICAL SLICE — FIRST COMPLETE FUNCTIONAL PROOF
+
+Before building every feature, prove that the architecture works through one complete project workflow. Owner logs into /backdoor. Owner creates one project. Owner enters project details. System validates the data. PostgreSQL stores the project. Owner adds a cover image. Owner previews the project. Owner publishes it. Astro renders the public project page. Public cache is updated. Visitor can discover the project. Visitor can star it. Visitor can submit an inquiry. Inquiry enters the CRM with the correct project context. Owner edits the project. Cache invalidation updates the public page. Playwright verifies the complete workflow. This is the first major architecture proof. If it fails, fix the foundation before expanding the platform.
+
+
+32. OPEN DECISIONS THAT MUST BE RESOLVED
+
+These decisions are not silently assumed.
+Decision - Current direction
+Frontend - Astro + HTML/CSS/vanilla JS
+Backend - Node.js + Hono
+ORM - Drizzle
+Database - PostgreSQL
+Object storage - S3-compatible
+Validation - Zod
+Admin route - /backdoor
+Frontend UI framework - None
+Admin UI framework - None
+Authentication - Password + TOTP
+Recovery - Single-use recovery codes
+Initial admin role - Owner only
+AI primary - Gemini
+AI fallback - OpenAI
+Analytics - Privacy-first, no tracking cookies
+Cache invalidation - Cross-instance invalidation required
+Background jobs - Evaluate PostgreSQL-backed jobs before adding Redis
+Language - English for v1
+Analytics consent and legal policy - Requires final privacy review
+Fonts - Select during Phase 1
+Hosting provider - Evaluate before deployment
+PostgreSQL provider - Evaluate before deployment
+Object storage provider - Evaluate before deployment
+Domain and sender email - Confirm before release
+Age assurance - Legal and jurisdictional review required
+
+
+33. TECHNICAL CORRECTIONS AND RISKS TO RESOLVE
+
+The following requirements are mandatory architecture checks.
+Astro/Hono integration: Define one coherent rendering and API deployment model, same-origin routing and shared authentication context.
+Cache and CSP: Never reuse CSP nonces across cached responses.
+Multi-instance invalidation: Ensure content updates invalidate every running instance.
+CSRF: Use session-bound protection and origin validation.
+Authentication recovery: Secure TOTP enrollment, recovery codes, key rotation and session revocation.
+Vault recovery: Test restoration of encrypted secrets and their required key material.
+Import security: Prevent malicious archives, untrusted instructions and unauthorized execution.
+Project synchronization: Preserve owner edits and existing project identity.
+Content schema evolution: Version case study blocks and provide safe migrations.
+Media processing: Avoid expensive work inside normal HTTP requests.
+Deletion: Define soft delete, hard delete, dependencies, revision retention and restore conflicts.
+Analytics: Accurately document limitations of daily rotating anonymous identifiers.
+Restricted access: Enforce authorization at the server and media layer.
+API consistency: Define complete request, response and error contracts.
+Backup validation: Restore PostgreSQL and object storage together.
+Privacy: Define contact retention, analytics retention and notification tracking.
+Admin authorization: Define route-level permission tests.
+External integrations: Handle provider failures, timeouts, rate limits and credential rotation.
+
+
+34. DEFINITION OF DONE
+
+A phase is not complete merely because a screen looks correct. A feature is complete only when: Its interface exists, Its underlying functionality works, Its data is persisted where required, Its permissions are enforced, Its errors are handled, Its mobile behaviour is verified, Its accessibility is checked, Its relevant security risks are tested, Its integration with other modules is verified, Its tests have actually passed, Its documentation is updated, Its limitations are disclosed. A phase must not be accepted using invented screenshots, fake records, simulated backend success or unexecuted test reports.
+
+
+35. FINAL MASTER PRINCIPLE
+
+HAMXELL must deliver two experiences that work together.
+For visitors: An immersive, polished, intelligent and visually memorable portfolio where people can discover projects, understand what they do, explore demonstrations, follow their evolution, save interesting work and make meaningful inquiries.
+For the owner: A powerful private management workspace where projects, content, releases, media, inquiries, announcements, analytics, AI tools and sensitive development information can be managed securely without constantly editing source code.
+For the engineering system: A maintainable, modular, secure and documented platform with clear boundaries, reliable data, truthful project information, tested recovery and measurable performance.
+The public storefront must feel exceptional. The management workspace must provide real control. The backend must make both dependable.
+This Master Blueprint supersedes the separate ARCH-001, ARCH-002, ARCH-003 and ARCH-004 working documents once approved. Their requirements are consolidated here; their valid decisions are retained, and superseded technology choices are replaced by the latest approved direction.
+Current authorization: Architecture planning and review only. No application coding, database deployment, production setup or public release is authorized by this document alone.
+Final authority: HAMXELL project owner.
+
+
+
+
+What I'm Building — HAMXELL
+
+HAMXELL is a complete digital environment built around your identity, projects, creativity, and technical work. It is structured around three interconnected pillars:
+• The Public Website: A fast, cinematic storefront where visitors discover, explore, and interact with your projects.
+• Your Private Management Workspace (/backdoor): A secure CRM, content studio, and encrypted developer vault where you control everything.
+• The System Behind the Scenes: The automated engine that connects, validates, secures, and syncs your work across both sides in real time.
+
+What the finished HAMXELL platform should give you
+The finished platform should give you two major experiences.
+For visitors: A memorable digital showcase where they can explore your software, creative work, experiments and ideas, understand what you have built and contact you about opportunities.
+For you: A private workspace where you can manage your projects, publish new work, maintain your website, organize technical information, handle inquiries and understand how people interact with your platform.
+The ultimate goal is that HAMXELL becomes a platform you can continue growing.
+When you create a new product, you should be able to introduce it to the world through HAMXELL. When you improve an existing product, you should be able to update its story. When you want to redesign part of the website, you should have meaningful control over that too.
+HAMXELL is not just a website you build once and leave online. It is a digital home for everything you create, with the tools to manage and grow it.
+
+
+1. Site Architecture, Adaptive Layouts & Connected Areas:
+HAMXELL is structured as a flexible, interconnected digital ecosystem rather than a rigid, one-size-fits-all portfolio—ensuring every project gets the right presentation and every section of the site reinforces the others.
+
+1. Adaptive Project Layouts (Tailored Presentation)
+Not every project requires the same arrangement. Inside /backdoor, each project is assigned a presentation layout (layout_style) suited to its scope via a clean icon selector:
+Full Case Study (CASE_STUDY): In-depth problem/solution narrative, cinematic walkthroughs, architecture breakdown, and full version history for flagship products.
+Quick Intro & Demonstration (QUICK_DEMO): Concise summary paired immediately with a working preview, video, or launch link for focused tools and utilities.
+Lab Exploration (LAB_EXPERIMENT): Minimalist visual and motion canvas tailored for raw prototypes, Three.js/GSAP 3D experiments, and visual tests.
+
+2. Core Public Areas of HAMXELL
+Visitors can understand, explore, and follow HAMXELL from multiple angles through six connected sections:
+About: The story behind HAMXELL, your personal journey, core interests, and creative philosophy.
+Capabilities: The technical and creative disciplines you work in—backed directly by linked HAMXELL projects and real experience rather than static skill bars.
+Experiments: A dedicated lab space for unfinished ideas, prototypes, visual motion explorations, and active tests.
+Journal: A publishing space for technical articles, development stories, engineering lessons, and research notes.
+Changelog: A living record of new projects, releases, improvements, and platform updates—synced with project version logs and live corner pop-up announcements.
+Contact: A direct channel for visitors, clients, and collaborators to reach out about custom builds, services, or partnerships—feeding straight into the /backdoor CRM Leads Inbox.
+
+3. Seamless Cross-Section & Backend Integration (/backdoor & PostgreSQL)
+Rather than building disconnected systems, these public areas reuse and connect directly to your core database and CRM tools:
+Experiments -> One-Click Graduation to Full Project: Experiments share the main projects table (is_experimental + CONCEPT / PROTOTYPE lifecycle status). When an experiment matures into a finished product, toggling it to Live in /backdoor graduates it into a full project while preserving its URL slug, analytics history, and version logs.
+Journal Studio & Saved Note Promotion: Inside /backdoor, a rich markdown and syntax-highlighted code editor powers Journal posts. A "Draft as Journal Article" button inside your private Saved Notes workspace lets you promote non-secret research notes straight into public articles.
+Bidirectional Linking & Connected Context Strip: Journal posts link directly to relatedProjects, and Capabilities link directly to proofProjects. At the bottom of any Journal article, Experiment, or Capability page, a subtle Connected Context Strip surfaces related projects, recent changelog updates, and a quick "Request Similar Build" drawer trigger.
+auto-generated rss / json feeds: Hono automatically serves /journal/rss.xml and /changelog/rss.xml endpoints so developers, clients, and followers can subscribe to your updates automatically.
+
+
+2. Visitor Engagement, Interactive Experience & CRM Tracking:
+HAMXELL does not just passively display information—visitors actively interact with everything they discover. Someone exploring your portfolio can save interesting projects to a personal bookmark list without creating an account, open a project's inquiry drawer to discuss custom needs (arriving in your /backdoor workspace with full project context already attached), and stay connected through smart recommendations, rotating announcements, and official notifications. This turns the website into a living environment where people discover, follow, and engage with your work.
+
+1. Frictionless Frontend Engagement Tools (No Account Required)
+• Visitor Star (⭐) & Quick Compare (⇄):
+	• Zero-Friction Bookmarking: Clicking the Star (⭐) icon on any project card or page saves it locally in the visitor's browser (localStorage) to a personal "Starred Projects" drawer without forcing a sign-up or login.
+	• Side-by-Side Quick Compare (⇄): When a visitor stars 2 or 3 projects, clicking the Compare (⇄) icon inside their Starred Drawer displays those tools side by side—comparing tech stack, lifecycle status, and capabilities before they send an inquiry.
+• Project Request & Custom Build Inquiry Drawer (💬):
+	• Contextual Lead Capture: Every project page includes an icon-triggered slide-over drawer where visitors explain what they need and submit an inquiry directly from the tool they are viewing.
+• Lightweight Reactions (👍 / 🔥):
+	• Instant Feedback: On projects, experiments, journal articles, and changelog releases, visitors can tap a single reaction icon (👍 / 🔥) to upvote work that resonates with them.
+• Deep Link Share (🔗):
+	• Rich Preview Cards: Clicking the Share (🔗) icon copies a clean deep link to that project (or an active filtered discovery view) paired with dynamic OpenGraph preview cards for social platforms and messaging apps.
+• "Try Next" Smart Recommendations:
+	• Contextual Discovery: At the bottom of each project page, a curated strip recommends 2–3 related projects based on shared categories, tags, or technology stacks—strictly respecting visibility boundaries so restricted items never appear unless the visitor has unlocked the restricted view.
+
+2. End-to-End Backend Pipeline (Node.js + Hono & PostgreSQL)
+Every frontend interaction connects cleanly to your backend without slowing down the visitor experience:
+• Starred Bookmarks (⭐) -> Browser Storage + Inquiry Payload:
+	• Starring items happens instantaneously in localStorage with zero account friction, while firing a lightweight non-blocking analytics ping (POST /api/analytics/event) to track project popularity.
+	• When the visitor submits the Inquiry Drawer, the frontend automatically bundles their starred project IDs alongside the main project being viewed—so /backdoor displays: "Inquiring about Project X (also starred: Project Y, Project Z)."
+• Project Inquiry Drawer (💬) -> POST /api/inquiries:
+	• Hono validates the submission through a silent honeypot field (and Cloudflare Turnstile protection) and enforces rate-limiting via the visitor's daily-salted session hash.
+	• Saves the lead into client_inquiries in PostgreSQL pre-tagged with project_id, increments your Contact Form Conversion metric, and triggers a new lead alert inside /backdoor (plus an optional email notification).
+• "Try Next" Recommendations -> GET /api/projects/:slug/related:
+	• Queries PostgreSQL for 2–3 published projects sharing matching categories or tech_stack tags, checking the visitor's session token at the server level to filter out RESTRICTED projects unless the 3-checkbox gate has been passed.
+• Live Feed & Announcements -> GET /api/live-feed & navigator.sendBeacon:
+	• On page load, Astro fetches active crm_notifications (top banner/bell) and eligible projects / project_versions whose popup_impressions_used remain below their admin limit.
+	• Whenever a corner pop-up displays or gets clicked, the frontend fires a non-blocking navigator.sendBeacon ping to POST /api/analytics/event so /backdoor updates conversion metrics with zero impact on page speed.
+
+3. /backdoor CRM Engagement Tracking (⭐ Stars & 👍 / 🔥 Reactions)
+Inside the /backdoor CRM analytics dashboard, visitor Stars (⭐) and Reactions (👍 / 🔥) are tracked and visualized right alongside page visits and conversions:
+• Starred Project Metrics (⭐): Tracks how often each project is bookmarked in real time, ranking your most-saved projects and highlighting which starred items are most frequently attached to custom build inquiries.
+• Reaction Analytics (👍 / 🔥): Records visitor reactions across projects, experiments, journal posts, and changelog entries using your daily-salted anonymous session hash—preventing duplicate spam clicks while keeping visitors 100% anonymous.
+• Unified Historical Trends: Displays total stars and reactions alongside page views and conversion rates with full date-range filtering (Today, Last 7 Days, Last 30 Days, Custom Range) to compare engagement trends over time.
+
+
+3. Strict AI Guardrails & Full-Site CMS Control (/backdoor): /backdoor management workspace keeps you 100% in charge of both your writing and your entire website—without ever having to touch raw source code for routine changes.
+
+1. Strict AI Guardrails (Human-in-the-Loop Control)
+Suggestion Only (No Silent Overwrites): When you highlight existing text and click your AI assistant icon (✨) to improve, correct, or rewrite it—or generate a new description—the AI outputs a preview suggestion rather than silently replacing your writing. You explicitly review and click to accept or reject it.
+Zero Hallucinations or Fake Statuses: The AI is strictly blocked from inventing features a project does not have or claiming that unfinished, Concept, or In Development software is already Live.
+One-Click Restore Original (↺): After accepting an AI rewrite or expansion, a quick Restore Original (↺) icon inside the editor lets you bring back your original human-written text anytime.
+
+2. Full-Site CMS Control (No Code Edits Needed)
+Your /backdoor workspace acts as a complete Site & Presentation Control Center extending across the entire website:
+Global Content & Layout Control: Update homepage copy, edit your About biography, reorder or hide/remove sections, manage top and footer navigation links, update social handles, and swap images or descriptions directly from /backdoor.
+Approved Design Settings & Footer Control: Adjust safe, pre-approved visual settings (such as accent themes, motion intensity, or layout toggles) and update the footer without ever opening your HTML, CSS, or JavaScript files.
+Global SEO & Social Share Card Controls: Manage your site-wide meta title, description, favicon, and default social preview banner from /backdoor so links shared on X/Twitter, WhatsApp, or LinkedIn render the exact brand card you want without touching HTML <head> tags.
+
+3. Safe Publishing & Recovery Controls
+Live Draft Preview (👁️): Before pushing rearranged homepage sections, swapped hero images, or design changes live to visitors, a Preview (👁️) icon lets you inspect the site in a private draft mode first.
+Automatic Config Snapshots & Rollback (↺): Automatically saves the last 5–10 versions of your homepage, navigation, and footer configurations in PostgreSQL so one click restores a previous layout if an edit looks off.
+Maintenance Mode Toggle (🛠️): A single switch inside /backdoor Site Settings temporarily places the public storefront into a sleek "HAMXELL is upgrading — back shortly" screen (while keeping /backdoor fully accessible to you) during major overhauls.
+
+Reply & Live Email Provider Switcher (✉️): Send replies directly from inside /backdoor using a flexible, provider-agnostic email adapter supporting Brevo, Resend, Postmark, Mailgun, or any standard SMTP/API provider—allowing you to configure credentials and swap live between providers right inside your encrypted /backdoor Settings without touching any code. Every sent response is automatically logged in a clean thread timeline right beneath the visitor's original message.
+Follow-Up Reminders (⏰): Pin a follow-up date on any inquiry so pending leads automatically surface at the top of your inbox when it is time to check back in.
+One-Click Convert Lead to Project (🚀): When an inquiry turns into a confirmed build, a single Convert to Project (🚀) icon spins up a new In Development project entry in your Project Management workspace with the client's requirements and notes already linked.
+
+
+5. The Developer Vault — Your Private Technical Workspace
+The Developer Vault is a separate, protected area inside your /backdoor management workspace, designed strictly for the technical assets you need while building and maintaining your projects—keeping them safely separated from ordinary project descriptions and public content.
+Rich Workspace & Collapsible Icon Toolbar: Keep syntax-highlighted code snippets, .env configurations, images, documents, checklists, grid layouts, and voice recordings (🎙️ record / 📥 import) organized around individual projects—including bulk drag-and-drop extraction that automatically parses dropped config files into color-coded key-value rows.
+Three-Environment Separation: Switch cleanly between Development, Testing, and Production tabs inside a single project note so keys and configs never get mixed up.
+Zero-Trust Encryption & Reveal Controls: Sensitive API keys and credentials are encrypted at rest (AES-256-GCM) and hidden behind masked dots (••••••••) by default. You must enter your dedicated Vault PIN and double-click the masked dots before revealing any secret (with one-click copy once revealed), and pass strict PIN / 2FA authorization before exporting notes or full encrypted backups.
+Smart Vault Safeguards: Includes automatic re-masking and auto-lock timeouts during inactivity, full note version history to restore overwritten keys, and optional API token/certificate expiration alerts.
+
+
+6. Releases, Announcements & Notifications
+HAMXELL maintains a consistent, structured way of communicating updates across the platform through three coordinated channels:
+Version History & Public Changelog Sync: Whenever you update a project, you can record a release entry (v1.0, v2.0, etc.) detailing what changed and why it changed. Every release appears on the project's evolution timeline and, with a single toggle, syncs directly to the main HAMXELL Public Changelog (including pinned restricted highlights at the top).
+Site-Wide Rotating Corner Pop-Up Loop: Promote selected releases and projects globally across public pages using a non-intrusive bottom-corner ticker card featuring a mini visual preview, catchy captions ("Worth checking out," "Don't miss this," "Did you know?"), and direct click-through to the product. It continuously rotates—auto-fading after a few seconds or advancing after dismissal—while obeying the live impression limits you set in /backdoor.
+Official CRM Notifications: Separate from the corner pop-up loop, official announcements appear cleanly as a top banner or header bell alert. Whenever you publish an active notice in /backdoor, smart seen/unseen tracking ensures it surfaces immediately to both first-time and returning visitors—with full control over scheduling, automatic expiration, and destination links.
+
+
+7. Privacy-Friendly Analytics — Understanding How People Use the Website
+Your /backdoor management workspace helps you understand how visitors discover and interact with HAMXELL without following individuals around the internet or storing invasive tracking cookies.
+Anonymous Daily-Salted Tracking: Visitor sessions are hashed in memory using a daily rotating salt, giving you accurate counts for project page visits, popular projects, device categories (Mobile, Desktop, Tablet), web performance speeds, traffic sources, and country-level regions without storing raw IP addresses.
+Engagement & Conversion Insights: Tracks contact form conversions, pop-up click-through rates, restricted gate completions, and real-time visitor Stars (⭐) and Reactions (👍 / 🔥) across projects, experiments, and journal posts.
+Historical Period Comparisons: Filter and compare activity across custom date ranges (Today, Last 7 Days, Last 30 Days, Custom Range) to see which parts of HAMXELL are gaining momentum over time.
+
+
+8. How Everything Works Together:
+The most important part of HAMXELL is that none of these features are separate websites or disconnected tools—they share one unified system (Astro + Node.js/Hono + PostgreSQL + S3 Object Storage).
+Consider what happens when you publish or update a project:
+You create or re-sync the project in /backdoor: You enter its details (or use the AI assistant ✨ and multi-mode URL/Git/Archive importer) and upload media. If the project already exists, re-uploading automatically updates the live record without creating duplicates.
+The system validates and stores it securely: Hono validates the payload, saves structured records in PostgreSQL, stores videos/images in S3 object storage, and encrypts any linked Vault secrets.
+You preview and publish: You inspect the live draft preview (👁️), set its truthful lifecycle status (Concept, In Development, Live, Maintained) and visibility (Published, Draft, Restricted), and publish.
+The public website updates immediately: The Astro storefront reflects the new or updated project automatically across discovery filters, adaptive layouts, and RSS feeds.
+Visitors discover and interact with it: Visitors explore its cinematic demos, star (⭐) and compare (⇄) it, react (👍 / 🔥), trace its version history, or open the inquiry drawer (💬).
+You manage the response and measure growth: Inquiries arrive in your /backdoor CRM inbox with full project and bookmark context ready for direct email replies (✉️), while all views, stars, and conversions appear in your privacy-friendly analytics.
+This exact same connected loop powers your Journal, Experiments, Capabilities, Announcements, Notifications, and Full-Site CMS settings.
+
+
+
+
+
+HXC-MASTER-001 HAMXELL Core Architecture Resolution & Engineering Contracts
+Purpose: Resolves all open technical specifications, security threat models, data relationships, and cross-section reconciliations required for final architecture approval.
+
+
+1. Canonical Data Relationships & Reconciliations
+
+1.1 Single Source of Truth: Projects vs. Experiments - Canonical Record: There is no separate experiments table. Every project, prototype, and experiment is stored in the single canonical projects table.
+Classification:
+is_experimental (boolean) determines whether an item appears in the Experiments & Lab section.
+layout (CASE_STUDY | QUICK_DEMO | LAB_EXPERIMENT) controls how the page renders.
+lifecycle_status (CONCEPT | PROTOTYPE | IN_DEVELOPMENT | LIVE | MAINTAINED | RETIRED | ARCHIVED) defines its honest engineering state.
+Graduation Flow: Graduating an experiment into a full flagship project updates is_experimental = false, transitions lifecycle_status (e.g., to LIVE), and optionally switches layout from LAB_EXPERIMENT to CASE_STUDY—preserving its UUID, slug, URL, analytics, version history, and notes without creating duplicate records.
+
+1.2 Unified Publication & Visibility Model - Every public-facing entity uses one consistent visibility enum (publication_status):
+DRAFT: Visible only inside /backdoor and via signed preview links (noindex). Never returned by public APIs, search, or sitemaps.
+UNLISTED: Accessible via direct URL slug, excluded from public storefront grids, discovery filters, recommendations, and sitemaps.
+PUBLISHED: Publicly listed across storefront grids, search, recommendations, and sitemaps.
+RESTRICTED: Excluded from all standard lists, search counts, recommendations, and unauthenticated API responses; accessible only after completing the server-validated 3-checkbox disclaimer gate.
+
+1.3 Smart Synchronization & Mandatory Approval Rule - Reconciliation: Re-importing an existing project via URL, Git, or File Archive never silently overwrites live or manually edited content.
+Mandatory Diff & Approval Workflow:
+Hono creates a project_sync_jobs record containing the extracted diff (old_value vs. proposed_value).
+The admin reviews field-by-field diffs inside /backdoor and selectively approves which fields to update.
+Upon approval, the existing project.id, slug, analytics, notes, and release history remain intact, and the admin is prompted to log a new project_releases entry.
+
+1.4 Unified Astro + Hono Deployment Architecture - Integration Model: Astro runs in SSR (output: 'server') using the @astrojs/node adapter mounted inside a single unified Node.js + Hono application gateway on the same origin.
+Responsibility Split:
+Hono intercepts /api/v1/*, /api/admin/*, /backdoor/*, RSS feeds (/journal/rss.xml, /changelog/rss.xml), and signed media routes—enforcing authentication, CSRF, rate-limiting, and restricted-gate middleware before passing page requests to Astro's SSR handler.
+Business Logic: All database queries, validation, and permission checks live exclusively in Hono service modules; Astro templates only consume validated view models.
+
+
+2. Feature Contracts & Behavioral Specifications
+
+2.1 Adaptive Project Layouts (CASE_STUDY, QUICK_DEMO, LAB_EXPERIMENT) - Shared Block Engine: All three layouts draw from the exact same project_sections JSON block store (rich_text, statement, image, gallery, video, before_after, code, metrics, timeline, quote, callout, architecture_diagram, link_list).
+Layout Rendering Rules:
+CASE_STUDY: Renders all enabled blocks in full narrative order alongside the version timeline and related projects strip.
+QUICK_DEMO: Renders the hero media/demonstration block first, followed by a concise summary, tech badges, and launch/inquiry actions (hiding long narrative sections unless expanded).
+LAB_EXPERIMENT: Renders an edge-to-edge interactive/motion canvas (GSAP / Three.js) with minimal overlay metadata and honest status badge.
+Switching Layouts: Changing layout in /backdoor never deletes underlying blocks; blocks unused by the active layout remain preserved in PostgreSQL if switched back later.
+
+2.2 Project Comparison (⇄ Inside Starred Drawer) - Eligibility: Enabled when 2 or 3 projects are starred in localStorage.
+Compared Fields: Cover thumbnail, Name, lifecycle_status, project_type, category, tech_stack array, release_year, and primary capabilities / key summary bullets.
+Missing Data Handling: Any unpopulated field displays a clean neutral dash (—) rather than breaking table alignment.
+Restricted Access Rule: If a starred project is RESTRICTED and the visitor's session lacks an active restricted access grant, its comparison column renders a locked placeholder card prompting gate verification rather than leaking metadata.
+Mobile Responsive Behavior: On viewports < 768px, the side-by-side table converts into a synchronized horizontal swipe/tabbed selector with sticky attribute headers.
+
+2.3 Reactions System (👍 & 🔥) - Supported Targets: PROJECT (including Experiments), JOURNAL_POST, and PROJECT_RELEASE (Changelog items).
+Uniqueness & Abuse Prevention: Stored in entity_reactions keyed by (target_type, target_id, reaction_type, session_hash). The server enforces one 👍 and one 🔥 per daily-salted session_hash per item, plus Hono rate-limiting (max 30 reaction toggles / minute).
+Aggregation: Aggregated counters (thumbs_up_count, fire_count) are cached on the target record and reconciled daily in analytics_daily_aggregates.
+
+2.4 Deep-Link Sharing & Dynamic OpenGraph Cards (🔗) - Per-Project Metadata: Uses custom og_title, og_description, and og_image_media_id if configured in /backdoor, falling back automatically to the project's summary and primary cover image variant (1200x630 JPEG/WebP).
+Filtered Discovery URLs: Active search and filter parameters serialize cleanly into URL query strings (?category=ai&tech=python&sort=popular) with canonical meta tags pointing to the base collection page to prevent duplicate-content SEO bloat.
+Restricted & Unpublished Sharing Rules:
+Sharing a RESTRICTED project URL serves generic HAMXELL restricted-gate OpenGraph metadata (never leaking restricted titles, descriptions, or thumbnails to link unfurlers) and routes visitors through the 3-checkbox gate.
+Sharing a project that later becomes DRAFT or ARCHIVED returns an HTTP 410 Gone or clean unavailable state without exposing draft data.
+
+2.5 Saved Notes to Journal Promotion Workflow - Sanitized One-Way Copy: Clicking "Promote to Journal Draft" inside a Saved Note creates a brand-new journal_posts record (is_published = false) by copying only rich_content text, non-secret code blocks, and public-safe images.
+Strict Secret Exclusion: Encrypted vault_secrets blocks, .env key-value tables, private attachments, and audio recordings are stripped at the service layer before creating the Journal draft.
+Isolation: The original vault_notes record remains completely untouched and private inside /backdoor.
+
+2.6 CRM Email Threads, Templates & Lead-to-Project Conversion - Conversation Model:
+contact_messages stores the initial lead, attached project_id, and starred_project_ids.
+contact_replies stores every outgoing message sent from /backdoor, recording provider_used (BREVO, RESEND, SMTP, CLOUDFLARE), provider_message_id, delivery_status (QUEUED, SENT, DELIVERED, BOUNCED, FAILED), and error_reason.
+email_templates stores reusable reply templates inside /backdoor.
+contact_reminders stores remind_at timestamps that surface due leads at the top of the /backdoor inbox.
+Provider Credential Security: Email API keys and SMTP passwords are stored in vault_secrets under a dedicated SYSTEM_EMAIL namespace encrypted with AES-256-GCM—never exposed in plaintext CMS site_settings.
+Lead-to-Project Conversion (🚀): Clicking Convert to Project creates a new projects record (lifecycle_status = IN_DEVELOPMENT, publication_status = DRAFT) pre-filled from the inquiry scope and writes converted_project_id onto contact_messages so the bidirectional relationship is permanently preserved.
+
+
+3. Deep Security & Access Lifecycle Specifications
+
+3.1 Developer Vault Encryption & Key Hierarchy - Two-Tier Key Hierarchy:
+Master Key (MASTER_ENCRYPTION_KEY): Stored strictly in server environment variables outside PostgreSQL; used to encrypt/decrypt per-vault Data Encryption Keys (DEKs).
+Vault Data Encryption Key (DEK): Randomly generated 256-bit key used with AES-256-GCM (unique 96-bit IV + 128-bit authentication tag per secret row) to encrypt all vault_secrets.
+Vault PIN Role & Recovery:
+The Vault PIN (hashed with Argon2id) is an authorization gate, not the raw encryption key—meaning changing or resetting your PIN does not corrupt encrypted secrets.
+Lost PIN Recovery: Resetting a forgotten Vault PIN requires passing full primary password re-entry + TOTP 2FA (or a single-use Recovery Code), which invalidates all active Vault sessions and logs a high-severity vault_security_events audit entry.
+Key Rotation & Encrypted Backups:
+Rotating MASTER_ENCRYPTION_KEY re-wraps the stored DEK inside a single database transaction without re-encrypting every individual secret row.
+Full Vault backups export an encrypted archive (.hxcvault) encrypted with a user-supplied backup passphrase via Argon2id + AES-256-GCM, paired with a verified restoration routine inside /backdoor.
+Browser Plaintext Exposure Threat Model:
+Decrypted secrets are sent over TLS only after valid PIN authorization and held strictly in ephemeral JavaScript memory (never written to localStorage, sessionStorage, DOM data-* attributes, or browser HTTP cache via Cache-Control: no-store).
+An inactivity timer (default: 3 minutes) and visibilitychange (tab switch/minimize) event automatically wipe decrypted values from memory and re-lock the Vault.
+Secret-containing payloads are excluded from vault_note_versions plain revision diffs and stripped from all server and audit logs.
+
+3.2 External URL & Git Import Security (SSRF & Supply-Chain Hardening) - URL Crawler (Cheerio) Guards:
+Allow strictly http: and https: schemes on ports 80 and 443.
+Resolve DNS before connecting and block all private, loopback, link-local, and reserved IP ranges (127.0.0.0/8, 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 169.254.0.0/16, ::1, fc00::/7) to prevent SSRF and DNS rebinding.
+Enforce max 3 HTTP redirects (re-validating every redirect target IP), 10-second request timeout, and 5 MB maximum response body size.
+Git Import Guards:
+Validate GitHub repository URLs against an explicit host allowlist (github.com / https://github.com).
+Use fine-grained read-only (contents: read, metadata: read) GitHub tokens encrypted in vault_secrets.
+Read only approved text/manifest files (README.md, package.json, pyproject.toml, Cargo.toml, go.mod, docs/**) up to 1 MB per file and 10 MB total per import—never executing git clone hooks, build scripts, or repository binaries.
+
+3.3 Restricted Collection Authorization Lifecycle - Access Grant Mechanism: Completing all mandatory checkboxes on the warning gate issues a signed, HttpOnly, Secure, SameSite=Strict session cookie (hxc_restricted_grant) backed by a server-side session record.
+Duration & Persistence: Valid for 4 hours of active session use (or until browser session close, whichever comes first). It does not persist permanently across browser restarts.
+Revocation: Automatically invalidated upon expiration, explicit user toggle back to Standard, or administrative change to a project's status.
+Audit & Retention: Gate completion counts are recorded anonymously in analytics_daily_aggregates (no personal user data retained).
+Protected Media & Cache Isolation: Restricted project media is stored in private S3 prefixes and served only via short-lived (5-minute) presigned URLs after Hono verifies hxc_restricted_grant. All restricted API and HTML responses carry Cache-Control: private, no-store so CDN or server caches never leak restricted pages to standard visitors.
+
+
+4. Analytics, Notifications & Operational Guarantees
+
+4.1 Honest Analytics & Notification Seen/Unseen Reconciliation - Daily-Salted Session Hash: Computed in server memory as HMAC-SHA256(daily_server_salt, ephemeral_visit_id + user_agent_family) where daily_server_salt rotates automatically at 00:00 UTC.
+Metric Honesty: Counts same-day anonymous unique visits and page views accurately without cookies or raw IP storage. Because the salt rotates daily, the system explicitly reports daily unique visits and never claims cross-day unique-person counts.
+Notification Seen/Unseen State:
+Stored strictly client-side in localStorage as an array of dismissed notification_ids (hxc_seen_notices).
+Because every CRM notification has a unique UUID, dismissing old notifications never hides a newly published active notification—both first-time visitors and returning visitors on the same browser immediately see new notices until dismissed or expired. (Clearing browser storage or switching devices treats the visitor as a fresh browser session).
+
+4.2 Background Jobs, Reliability & Operations - Background Processing: Heavy tasks (image AVIF/WebP variant generation, video poster extraction, AI source analysis, encrypted backups, and expiry alerts) run via a PostgreSQL-backed job queue (background_jobs) with idempotency keys, exponential backoff (max 3 retries), dead-letter failure inspection in /backdoor, and startup recovery for interrupted jobs.
+Database Migrations: Managed via version-controlled Drizzle SQL migrations executed automatically in CI/CD prior to traffic cutover, with backward-compatible expand-and-contract schema rules and automated pre-migration PostgreSQL snapshots.
+Media Lifecycle & Orphan Cleanup: Every uploaded S3 object is tracked in media with reference counters (project_media, journal_posts, vault_attachments, site_settings). Replacing media marks old assets unreferenced; a scheduled cleanup worker purges orphaned S3 objects after a 7-day grace period.
+Monitoring & Health Checks: /api/v1/health and /api/admin/health verify PostgreSQL connectivity, S3 bucket reachability, background worker heartbeats, and cache invalidation listener status (LISTEN/NOTIFY), surfacing warnings directly on the /backdoor Dashboard.
+
+4.3 Complete Consolidated Database Inventory - To ensure zero unmapped features, the authoritative PostgreSQL schema comprises:
+Identity & Security: users, sessions, password_resets, totp_credentials, recovery_codes, vault_security_settings
+Projects & Intelligence: projects (including layout, is_experimental, lifecycle_status, publication_status), project_sections, categories, tags, technologies, project_tags, project_technologies, project_releases, project_sources, project_sync_jobs, project_relationships
+Engagement & Content: entity_reactions, journal_posts, pages, capabilities, revisions, redirects
+Media & Jobs: media, media_variants, background_jobs
+CRM & Email: contact_messages (including starred_project_ids, converted_project_id), contact_replies, contact_notes, contact_status_history, contact_reminders, email_templates
+Announcements & Notifications: announcements, announcement_impressions, announcement_clicks, notifications
+Analytics: analytics_events, analytics_daily_aggregates, analytics_project_aggregates
+Developer Vault: vault_notes, vault_note_versions, vault_attachments, vault_secrets, vault_environments, vault_expiry_reminders, vault_security_events
+Platform & CMS: site_settings, site_config_snapshots, ai_generation_logs, audit_logs, cache_invalidation_events
+
+
+
+
+
+
+
+HAMXELL — Final Locked Design, Motion & Interaction Blueprint (Storefront & /backdoor)
+
+Philosophy: "Cinematic outside. Intelligent inside."
+Stack: Astro (SSR) + Clean HTML + Token-Driven CSS + Vanilla ES Modules (GSAP, ScrollTrigger, Motion One, selective Three.js)
+Audio Policy: 100% Silent — Zero audio files, zero UI sound toggles, zero background audio.
+
+Locked Master Palette:
+--bg-canvas: #07080A (Primary Obsidian Canvas)
+--surface-1: #0E1013 (Cards, Drawers, Admin Sidebar)
+--surface-2: #161920 (Elevated Panels, Inputs, Active Rows)
+--text-primary: #EDEAE3 (Warm Editorial Off-White)
+--text-muted: #8B909A (Technical Metadata, Timestamps, Labels)
+--border-subtle: #23272F (1px Structural Framing)
+--accent-gold: #F5AE00 (Logo Core, Primary CTAs, Active Highlights, Success Checkmarks)
+--accent-blue: #2865F5 (Logo Outer Rings, Technical Tags, Code Keys, Focus Rings, Links)
+
+
+PART A: BRAND EMBLEM & SILENT OPENING SEQUENCE
+
+1. Official Geometric SVG Emblem (HAMXELL CORE)
+- Pure Vector Asset (under 4 KB): Built directly from your official 6-petal geometric mark—featuring the #F5AE00 glowing gold center core, 6 symmetrical #EDEAE3 white teardrop loops, and concentric #2865F5 electric blue outer rings.
+- System-Wide Brand Integration:
+  - Sticky Header Logo: Displays the crisp SVG emblem beside the HAMXELL wordmark; hovering rotates the outer blue ring gently and pulses the gold core.
+  - Architectural Footer & About Lockup: Uses the signature HAMXELL CORE lockup with the emblem docked cleanly inside the "O" of CORE, paired with the tagline: "One ecosystem. Multiple products. One identity."
+  - Custom System Loader: Replaces generic spinning circles across forms, AI generation (✨), and page loads with a compact rotating geometric draw of the 6-petal emblem.
+
+2. Pure Code Logo Reveal (SVG + GSAP + Lightweight Canvas — No Heavy Video File)
+- First-Visit Opening Sequence (~2.2s total, Skippable on Click/Scroll/Escape): Recreated purely in lightweight code from your static logo asset so it stays razor-sharp at any resolution while weighing under 15 KB:
+  1. Core Ignition (0.0s–0.4s): The #F5AE00 gold center dot scales in with a warm radial glow as the #2865F5 concentric rings draw via stroke-dashoffset.
+  2. Geometric Petal Unfold (0.4s–0.9s): The 6 white teardrop loops draw out radially from the gold center in sequence.
+  3. Stardust Sweep & Typography Lockup (0.9s–1.4s): A lightweight blue-and-gold particle sweep reveals HAMXELL CORE (with the emblem seated inside the "O") and the staggered tagline before parting smoothly into the homepage hero.
+- Repeat Session Visits: Skips the full intro automatically (via sessionStorage) and plays only a rapid 0.5s header emblem draw so returning visitors never wait.
+
+
+PART B: PUBLIC STOREFRONT (Cinematic & Editorial Experience)
+
+1. Homepage Choreography (5 Distinct Acts After Opening)
+- Act 1 — Asymmetric Editorial Hero: Oversized display headline on the left, selective Three.js ambient blue/gold particle depth on the right/background, concise positioning line, and scroll cue.
+- Act 2 — Flagship Showcase (Pinned Horizontal Track): GSAP ScrollTrigger pins the section smoothly on desktop while 3–4 flagship projects glide horizontally with clip-path masked image reveals, muted hover video previews, and clear Honesty Badges (Live Working Product, Controlled Preview). Stacks vertically on mobile.
+- Act 3 — Interactive Capabilities Matrix: Asymmetric 2-column split where hovering or tapping a capability (Full-Stack Systems, AI & Automation, Creative Motion & 3D, Security Architecture) illuminates its connected proof projects on the right—zero fake skill percentages.
+- Act 4 — The Lab, Engineering Manifesto & Live Pulse: Split-pane preview + code frames for active prototypes paired with a line-by-line typography reveal of HAMXELL's philosophy and live Journal / Changelog feeds.
+- Act 5 — The Final Chapter (Architectural Footer): Full-width closing canvas featuring the HAMXELL CORE emblem lockup, oversized collaboration invitation, direct trigger for the Inquiry Drawer (💬), connected navigation links, approved social icons, live system status indicator, and a magnetic Back-to-Top button.
+
+2. Inner-Page Art Direction & Adaptive Project Layouts
+- Project Collections & Discovery: Asymmetric editorial grid with live search, stackable filter pills, active filter chips, result counter, and the Standard / Restricted Toggle Switch (🔒) at the top. Flipping to Restricted triggers the full-screen 3-Checkbox Disclaimer Gate before revealing restricted projects.
+- Adaptive Project Detail Pages:
+  - CASE_STUDY: Editorial hero, sticky section index, rich narrative blocks, interactive before/after sliders, version release timeline, and "Try Next" related projects strip.
+  - QUICK_DEMO: Immediate interactive/video stage at the top, concise summary, tech stack pills, and direct launch/inquiry triggers.
+  - LAB_EXPERIMENT: Edge-to-edge Three.js / GSAP motion stage with minimal overlay controls and explicit prototype labeling.
+- Journal & Changelog: Clean reading measure (65ch max width) for articles with syntax-highlighted code blocks, 👍 / 🔥 reaction pills, and a chronological timeline for platform/project releases.
+
+3. Storefront Navigation, Cursor & Media Previews
+- Sticky Minimalist Header (60px): Transitions smoothly from transparent over hero visuals to blurred obsidian (rgba(7, 8, 10, 0.85)) on scroll. Houses the HAMXELL SVG emblem, active-page indicators, Command Palette (⌘K), Starred Bookmarks (⭐), Notification Bell (🔔), and Restricted Switcher (🔒).
+- Mobile Navigation (Zero Duplication): Single top header with a two-line morphing hamburger icon (= to X) opening a full-screen staggered drawer with primary links in the lower thumb zone.
+- Context-Aware Custom Cursor (Desktop Only): Morphs subtly into a compact pill ([VIEW], [PLAY], [DRAG]) over interactive media and drag handles; automatically disabled on touchscreens.
+- Fullscreen Lightbox (⛶): Dedicated viewing stage with keyboard arrow navigation, mobile pinch-to-zoom, captions, and visible Honesty Badges.
+- Page Transitions & Interruption Safety: Motion One runs a 200ms curtain fade between routes. Rapid clicks cancel active animations immediately so navigation never locks, while preserving native browser back/forward history and scroll restoration.
+
+
+PART C: /backdoor ADMIN WORKSPACE (Operational & Precision Experience)
+
+1. Admin Visual Hierarchy & Layout Architecture
+- Shared Tokens, Distinct Purpose: Uses the exact #07080A / #0E1013 / #161920 surfaces and #F5AE00 / #2865F5 accents, replacing dramatic scroll storytelling with crisp, high-density operational layouts and fast 120ms UI transitions.
+- Desktop Navigation (Left Icon Rail + Top Command Bar):
+  - Collapsible 64px icon-rail sidebar with animated active indicator pill and hover tooltips (Dashboard, Projects, Journal, Inbox, Vault, Analytics, Settings).
+  - Top utility bar with global Command Palette (⌘K), Live Draft Preview (👁️), Vault Lock Status (🔐), and Publish controls.
+- Mobile Admin Navigation: Docks the primary icon rail cleanly at the bottom (60px height) with expanding active-tab pills, while data tables convert automatically into compact stacked mobile summary cards (< 768px) with zero horizontal overflow.
+
+2. Core /backdoor Workspace Views
+- Command Dashboard: Modular Bento grid displaying live PostgreSQL metrics (Total/Published/Draft/Restricted projects, unread CRM leads, daily-salted traffic & conversion charts, and system health indicators) with reorderable widgets.
+- Split-Screen Project & Content Studio: Left pane for structured block editing (⋮⋮ drag handles + up/down buttons), multi-mode source importer (URL / Git Import / File Archive), and the AI Description Assistant (✨) (side-by-side suggestions with Accept / Reject / Restore Original ↺ controls); right pane for Live Draft Preview (👁️) with a draggable viewport resizer (Mobile / Tablet / Desktop).
+- Developer Vault (Saved Notes): Three-environment tabs (Dev / Test / Prod), collapsible icon toolbar (🎙️ voice note waveform pill, formatting, checklists, grid, undo/redo), and masked secret rows (••••••••) requiring Vault PIN + double-click to reveal in ephemeral memory (auto-locking after 3 minutes of inactivity or tab switch).
+- CRM Leads Inbox: Split inbox showing lead list on the left and full conversation thread on the right—displaying attached project & Starred (⭐) references, status pills (New, Replied, In Discussion, Closed), follow-up reminder pins (⏰), one-click Convert to Project (🚀), and direct email reply composer (✉️ powered by live-switchable Brevo/Resend/SMTP).
+
+
+PART D: SHARED INTERACTION, ACCESSIBILITY & CSS STANDARDS
+
+1. Complete Interactive State Matrix
+Every button, toggle, and control implements all 9 states consistently without relying on hover-only cues:
+- Default: 1px solid #23272F border on #0E1013 surface.
+- Hover (Pointer): Border illuminates in #F5AE00 (primary) or #2865F5 (technical); primary icon buttons apply a subtle max 3px magnetic pull.
+- Focus: High-contrast 2px solid #2865F5 outline with 2px offset for keyboard navigation.
+- Press / Touch (:active): Crisp scale(0.96) spring compression (90ms).
+- Active / Selected: Sliding liquid pill highlight or filled #F5AE00 / #2865F5 indicator clearly distinguishing ON vs. OFF.
+- Loading: Button locks against duplicate clicks and displays the compact rotating HAMXELL emblem loader.
+- Success / Error: Snaps to a #F5AE00 checkmark (✓) on completion or displays an inline accessible error message on failure.
+- Disabled: 40% opacity with not-allowed cursor and aria-disabled="true".
+- Destructive / High-Security Actions: Uses a tactile Slide-to-Confirm track or two-step confirmation for deleting projects, confirming the Restricted Gate, or exporting encrypted Vault backups.
+
+2. Touch, Drag & Gesture Rules
+• Touch-Dismissible Drawers: Inquiry Drawer, Starred Bookmarks, and Mobile Overlays track pointer drag 1:1 and close past a 30% swipe threshold.
+• Swipeable Carousels & Mobile Compare (⇄): Native CSS scroll-snap-type: x mandatory for galleries and side-by-side project comparisons on mobile.
+• Accessible Alternatives: Every drag-and-drop reorder handle (⋮⋮) and swipe gallery provides explicit click/keyboard buttons (↑/↓, ←/→) so no action ever requires a gesture.
+3. CSS Architecture & Device Adaptation
+• Modular CSS Layers: Organized into @layer reset, tokens, layout, components, motion, utilities; using pure custom properties—zero Tailwind, React, or UI framework overhead.
+• Device-Adaptive Motion & CMS Control: Automatically disables heavy parallax and WebGL on prefers-reduced-motion or low-power devices, and exposes a safe animation intensity toggle (Full Cinematic / Subtle / Reduced) in /backdoor Site Settings.
+• Touch Target Baseline: Minimum 44px × 44px interactive tap targets across all mobile controls (320px to 1920px tested with zero horizontal overflow).

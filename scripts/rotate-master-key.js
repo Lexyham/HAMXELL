@@ -1,0 +1,10 @@
+import { describeDb } from '../server/src/config/devGuard.js';
+import { secretProblems } from '../server/src/config/secrets.js';
+import { loadConfig } from '../server/src/config/index.js';
+import { createDb } from '../server/src/database/client.js';
+import { rotateMasterKey } from '../server/src/modules/vault/vault.service.js';
+const cfg = loadConfig(); console.log(`target database: ${describeDb(cfg.DATABASE_URL)}`); const { db, close } = createDb(cfg.DATABASE_URL);
+const weak = secretProblems({ MASTER_ENCRYPTION_KEY: process.env.NEW_KEY, SERVER_SECRET: cfg.SERVER_SECRET }).filter((x) => x.includes('MASTER') || x.includes('development'));
+if (weak.length) throw new Error(`NEW_KEY rejected: ${weak.join('; ')}`);
+await rotateMasterKey(db, process.env.OLD_KEY, process.env.NEW_KEY); await close();
+console.log('vault DEK re-wrapped. Now switch MASTER_ENCRYPTION_KEY to the new key and restart.');

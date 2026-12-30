@@ -1,0 +1,45 @@
+---
+import Prose from './Prose.astro';
+import { layoutDiagram } from '../lib/diagram.js';
+const { section } = Astro.props;
+const { blockType: type, data = {}, body = '' } = section;
+const img = (id, alt, caption = '') => ({ src: `/media/${id}`, alt, caption });
+---
+{type === 'rich_text' && <div class="prose"><Prose text={body} /></div>}
+{type === 'statement' && <p class="statement">{data.text}</p>}
+{type === 'image' && (() => { const i = img(data.mediaId, data.alt, data.caption); return <figure class="block-fig"><img src={i.src} alt={i.alt} loading="lazy" data-lightbox data-caption={i.caption} width="1200" height="675" />{i.caption && <figcaption>{i.caption}</figcaption>}</figure>; })()}
+{type === 'gallery' && <ul class="gallery">{data.items.map((it) => <li><figure><img src={`/media/${it.mediaId}`} alt={it.alt} loading="lazy" data-lightbox data-group={section.id} data-caption={it.caption} width="640" height="360" />{it.caption && <figcaption>{it.caption}</figcaption>}</figure></li>)}</ul>}
+{type === 'video' && data.mediaId && <figure class="block-fig video-player"><video controls preload="none" playsinline width="1280" height="720" poster={data.posterMediaId ? `/media/${data.posterMediaId}` : undefined}><source src={`/media/${data.mediaId}`} type="video/mp4" /><a href={`/media/${data.mediaId}`}>Download the video</a></video>{data.caption && <figcaption>{data.caption}</figcaption>}</figure>}
+{type === 'video' && !data.mediaId && <figure class="block-fig video-card">{data.posterMediaId && <img src={`/media/${data.posterMediaId}`} alt="" loading="lazy" width="1200" height="675" />}<figcaption><a class="btn btn-primary" href={data.url} rel="noopener noreferrer" target="_blank">Watch video</a>{data.caption && <span class="muted"> {data.caption}</span>}</figcaption></figure>}
+{type === 'audio' && <figure class="block-fig audio-player"><audio controls preload="none"><source src={`/media/${data.mediaId}`} type="audio/mp4" /><a href={`/media/${data.mediaId}`}>Download the audio</a></audio>{data.caption && <figcaption>{data.caption}</figcaption>}</figure>}
+{type === 'document' && <figure class="block-fig document-link"><a class="btn" href={`/media/${data.mediaId}`} aria-label={`Download document: ${data.title}`}>Download {data.title}</a>{data.caption && <figcaption>{data.caption}</figcaption>}</figure>}
+{type === 'model' && <figure class="block-fig model-link"><a class="btn" href={`/media/${data.mediaId}/viewer`} rel="noopener noreferrer" target="_blank" aria-label={`Open 3D model: ${data.alt}`}>Open interactive 3D model</a>{data.caption && <figcaption>{data.caption}</figcaption>}</figure>}
+{type === 'before_after' && <figure class="ba" data-ba>
+  <div class="ba-stage"><img class="ba-after" src={`/media/${data.afterMediaId}`} alt={data.afterAlt} loading="lazy" width="1200" height="675" /><img class="ba-before" src={`/media/${data.beforeMediaId}`} alt={data.beforeAlt} loading="lazy" width="1200" height="675" /></div>
+  <label class="ba-label">Before / after<input type="range" min="0" max="100" value="50" data-ba-range aria-label="Reveal before image" /></label>
+  {data.caption && <figcaption>{data.caption}</figcaption>}</figure>}
+{type === 'code' && <figure class="code-block"><pre tabindex="0"><code data-lang={data.language || undefined}>{data.code}</code></pre>{data.caption && <figcaption>{data.caption}</figcaption>}</figure>}
+{type === 'metrics' && <dl class="metrics">{data.items.map((m) => <div><dt>{m.label}</dt><dd>{m.value}</dd><dd class="muted src">Source: {m.source}</dd></div>)}</dl>}
+{type === 'timeline' && <ol class="timeline">{data.items.map((t) => <li><strong>{t.label}</strong><span>{t.text}</span></li>)}</ol>}
+{type === 'quote' && <blockquote class="quote"><p>{data.text}</p>{data.attribution && <footer>— {data.attribution}</footer>}</blockquote>}
+{type === 'callout' && <aside class={`callout callout-${data.tone}`} role="note"><p>{data.text}</p></aside>}
+{type === 'architecture_diagram' && (() => {
+  const d = layoutDiagram(data.nodes, data.edges);
+  const label = (id) => data.nodes.find((n) => n.id === id)?.label;
+  const arrow = `arrow-${section.id}`;
+  return <figure class="arch">
+    <div class="arch-scroll" tabindex="0" role="region" aria-label="Architecture diagram">
+      <svg class="arch-svg" viewBox={`0 0 ${d.width} ${d.height}`} width={d.width} height={d.height} aria-hidden="true">
+        <defs><marker id={arrow} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="arch-head" d="M0 0L10 5L0 10z" /></marker></defs>
+        {d.edges.map((e) => <path class="arch-line" d={e.path} marker-end={`url(#${arrow})`} />)}
+        {d.nodes.map((n) => <g><rect class="arch-box" x={n.x} y={n.y} width={n.w} height={n.h} rx="8" /><text class="arch-text" text-anchor="middle">{n.lines.map((line, i) => <tspan x={n.x + n.w / 2} y={n.y + n.h / 2 + (i - (n.lines.length - 1) / 2) * 16 + 4}>{line}</tspan>)}</text></g>)}
+        {d.edges.map((e) => e.number && <g><circle class="arch-mark" cx={e.mark.x} cy={e.mark.y} r="9" /><text class="arch-num" x={e.mark.x} y={e.mark.y + 4} text-anchor="middle">{e.number}</text></g>)}
+      </svg>
+    </div>
+    <ul class="arch-nodes sr-only" aria-label="Components">{data.nodes.map((n) => <li>{n.label}</li>)}</ul>
+    {data.edges.length > 0 && <ul class="arch-edges" aria-label="Connections">{data.edges.map((e, i) => <li>{d.edges[i].number && <strong>{d.edges[i].number}. </strong>}{label(e.from)} → {label(e.to)}{e.label && <span class="muted"> ({e.label})</span>}</li>)}</ul>}
+    {data.caption && <figcaption>{data.caption}</figcaption>}
+  </figure>;
+})()}
+{type === 'link_list' && <ul class="link-list">{data.items.map((l) => <li><a href={l.url} rel="noopener noreferrer" target="_blank">{l.label}</a></li>)}</ul>}
+<script>import '../scripts/captions.js';</script>

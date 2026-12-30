@@ -1,0 +1,77 @@
+services:
+  dev-db:
+    profiles: [dev]
+    image: postgres:16-bookworm
+    environment:
+      POSTGRES_USER: hamxell
+      POSTGRES_PASSWORD: hamxell_dev
+      POSTGRES_DB: hamxell_dev
+    ports:
+      - "127.0.0.1:5433:5432"
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hamxell -d hamxell_dev"]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+
+  db:
+    profiles: [self-hosted-db]
+    image: postgres:16-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: hamxell
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-hamxell_dev}
+      POSTGRES_DB: hamxell
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hamxell -d hamxell"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      SECURITY_ALERT_WEBHOOK: ${SECURITY_ALERT_WEBHOOK:-}
+      DATABASE_URL: ${DATABASE_URL:?set DATABASE_URL in .env}
+      MEDIA_DIR: /var/lib/hamxell/media
+    ports:
+      - "127.0.0.1:4321:4321"
+    volumes:
+      - media:/var/lib/hamxell/media
+
+  backup:
+    build:
+      context: .
+      dockerfile: Dockerfile.backup
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: ${DATABASE_URL:?set DATABASE_URL in .env}
+      MEDIA_DIR: /var/lib/hamxell/media
+      NODE_ENV: production
+      BACKUP_DIR: /backups
+      BACKUP_PASSPHRASE_FILE: /run/secrets/backup_passphrase
+      BACKUP_KEEP_DAYS: ${BACKUP_KEEP_DAYS:-14}
+      BACKUP_INTERVAL_SECONDS: ${BACKUP_INTERVAL_SECONDS:-3600}
+      BACKUP_ALERT_WEBHOOK: ${BACKUP_ALERT_WEBHOOK:-}
+      BACKUP_REMOTE: ${BACKUP_REMOTE:-}
+    secrets:
+      - backup_passphrase
+    volumes:
+      - media:/var/lib/hamxell/media:ro
+      - ${BACKUP_HOST_DIR:-./backups}:/backups
+
+secrets:
+  backup_passphrase:
+    file: ${BACKUP_PASSPHRASE_FILE_HOST:-./secrets/backup_passphrase}
+
+volumes:
+  dbdata:
+  media:

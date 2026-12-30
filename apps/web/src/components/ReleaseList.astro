@@ -1,0 +1,26 @@
+---
+import Reactions from './Reactions.astro';
+const { releases = [], showProject = false } = Astro.props;
+const fmt = (iso) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const GROUPS = [['featuresAdded', 'Added'], ['designChanges', 'Design'], ['improvements', 'Improved'], ['bugFixes', 'Fixed']];
+---
+<ol class="timeline">
+  {releases.map((r) => r.restricted ? (
+    <li class="release release-restricted">
+      <p class="release-meta"><span class="badge">Restricted</span> <time datetime={r.releasedAt}>{fmt(r.releasedAt)}</time></p>
+      <h3>{r.label}</h3>
+      <p class="muted"><a href={r.gateUrl}>View the restricted collection</a> to see details.</p>
+    </li>
+  ) : (
+    <li class="release" id={`release-${r.id}`}>
+      <p class="release-meta"><span class="badge">v{r.version}</span> <time datetime={r.releasedAt}>{fmt(r.releasedAt)}</time>{showProject && r.project && <> · <a href={`/projects/${r.project.slug}`}>{r.project.name}</a></>}</p>
+      <h3>{r.title}</h3>
+      {r.reason && <p class="muted prose">{r.reason}</p>}
+      {GROUPS.filter(([k]) => r[k]?.length).map(([k, label]) => (
+        <section aria-label={label}><h4 class="eyebrow muted">{label}</h4><ul class="bullets">{r[k].map((t) => <li>{t}</li>)}</ul></section>
+      ))}
+      {r.media?.length > 0 && <ul class="gallery">{r.media.map((m) => <li><img src={m} alt="" loading="lazy" width="640" height="360" data-lightbox data-group={r.id} data-caption={`${r.title} v${r.version}`} /></li>)}</ul>}
+      <Reactions type="PROJECT_RELEASE" id={r.id} counts={r.reactions} />
+    </li>
+  ))}
+</ol>

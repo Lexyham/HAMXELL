@@ -1,0 +1,7 @@
+---
+const { type, id, counts = { thumbsUp: 0, fire: 0 } } = Astro.props;
+---
+<div class="reactions" data-reactions data-target-type={type} data-target-id={id} role="group" aria-label="Reactions">
+  <button type="button" class="pill" data-react="THUMBS_UP" aria-pressed="false" aria-label="Thumbs up"><span aria-hidden="true">👍</span> <span data-count>{counts.thumbsUp}</span></button>
+  <button type="button" class="pill" data-react="FIRE" aria-pressed="false" aria-label="Fire"><span aria-hidden="true">🔥</span> <span data-count>{counts.fire}</span></button>
+</div>

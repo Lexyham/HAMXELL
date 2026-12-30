@@ -1,0 +1,5 @@
+---
+import { renderMarkdown } from '../lib/markdown.js';
+const { text = '', preview = false } = Astro.props;
+---
+<div class="prose md" set:html={renderMarkdown(text, { preview })} />

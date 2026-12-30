@@ -1,0 +1,1 @@
+ALTER TABLE "journal_posts" ADD COLUMN "related_project_ids" jsonb DEFAULT '[]'::jsonb NOT NULL;

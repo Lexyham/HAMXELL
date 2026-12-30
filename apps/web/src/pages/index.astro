@@ -1,0 +1,110 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import Collage from '../components/Collage.astro';
+import Emblem from '../components/Emblem.astro';
+import InquiryDrawer from '../components/InquiryDrawer.astro';
+import { api, loadSite, STATUS, DEMO_LABEL, srcset, formatDate } from '../lib/api.js';
+const r = Astro.request;
+const previewToken = Astro.url.searchParams.get('preview');
+const [projectsRes, caps, lab, journal, changelog, manifesto, facetRes] = await Promise.all([
+  api('/api/v1/projects?limit=12&sort=featured', r), api('/api/v1/capabilities', r),
+  api('/api/v1/projects?experimental=true&limit=3&sort=updated', r), api('/api/v1/journal?limit=3', r), api('/api/v1/changelog?limit=3', r), api('/api/v1/pages/MANIFESTO', r),
+  api('/api/v1/projects-facets', r),
+]);
+const flagship = (projectsRes.body?.data?.items ?? []).filter((p) => p.coverUrl).slice(0, 4);
+const capList = caps.body?.data ?? [];
+const labList = lab.body?.data?.items ?? [];
+const posts = journal.body?.data?.items ?? [];
+const releases = changelog.body?.data?.items ?? [];
+const categories = facetRes.body?.data?.categories ?? [];
+let site;
+try { site = await loadSite(r, previewToken); } catch { Astro.response.status = 404; return Astro.redirect('/404'); }
+const home = site.home;
+const order = (site.home?.sections ?? ['flagship', 'capabilities', 'lab', 'contact'].map((id) => ({ id, visible: true }))).filter((x) => x.visible).map((x) => x.id);
+const lines = (manifesto.body?.data?.body ?? '').split(/\n+/).map((s) => s.trim()).filter(Boolean).slice(0, 8);
+---
+<Base title={`${site.identity.title} — a living showcase`} intro noindex={!!previewToken} track={!previewToken}>
+  {previewToken && <aside class="panel home-preview-note" role="status">Private preview · Unsaved website settings · Not published</aside>}
+  <section class="hero act" data-tone="dark" data-section-reveal aria-labelledby="hero-h">
+    <div>
+      <p class="eyebrow muted">{home.heroEyebrow}</p>
+      <h1 id="hero-h">{home.heroTitle}</h1>
+      <p>{home.heroBody}</p>
+      <div class="cluster"><a class="btn btn-primary" href={home.primaryActionHref}>{home.primaryActionLabel}</a><a class="btn" href={home.secondaryActionHref}>{home.secondaryActionLabel}</a></div>
+      <a class="scroll-cue" href={`#${order[0]}`} aria-label="Scroll to the next section">Scroll <span aria-hidden="true">↓</span></a>
+      <a class="identity-link" href="/identity/" >✦ The HAMXELL name story</a>
+    </div>
+      {home.heroImageMediaId ? <img class="hero-image" src={`/media/${home.heroImageMediaId}`} alt={home.heroImageAlt} width="640" height="640" /> : <div class="sculpture" data-sculpture><Emblem size={340} label="HAMXELL emblem" class="hero-mark" /></div>}
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-run">{Array.from({ length: 2 }, () => <span>One ecosystem. Multiple products. One identity.</span>)}</div></div>
+  <figure class="editorial-slot">
+    <Photo name="home-01" alt="Laptop showing code on a desk lit in teal" ratio="16 / 9" fallback="/images/workspace-wide.webp" />
+  </figure>
+  <div class="photo-set">
+    <Photo name="home-02" alt="A second view of the work" />
+    <Photo name="home-03" alt="A detail from the studio" />
+  </div>
+  <div class="shutter" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <Collage projects={flagship} />
+
+  {order.map((id, i) => (<>
+    <div class="shutter" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    {
+    id === 'flagship' ? (
+  <section class="act" id="flagship" data-tone={i % 2 ? 'dark' : 'light'} data-section-reveal aria-labelledby="flagship-h">
+    <h2 id="flagship-h" class="act-title">Flagship work</h2>
+    {flagship.length ? <ul class="track" data-count={flagship.length} aria-label="Flagship projects">{flagship.map((p) => (
+      <li class="track-item"><a class="flag-card" href={`/projects/${p.slug}`} data-cursor="VIEW">
+        <span class="flag-media" data-preview={p.slug}>{p.coverUrl ? <img src={p.coverUrl} srcset={srcset(p.coverUrl)} sizes="(min-width: 900px) 520px, 90vw" alt="" loading="lazy" width="640" height="360" /> : <div class="ph" aria-hidden="true"></div>}</span>
+        <span class="badge" data-status={p.lifecycleStatus}>{(STATUS[p.lifecycleStatus] ?? [p.lifecycleStatus])[0]}</span>
+        {p.demoClass && <span class="badge honesty ml-half">{DEMO_LABEL[p.demoClass]}</span>}
+        <h3>{p.name}</h3><p class="muted">{p.summary}</p></a></li>))}</ul>
+      : <p class="muted" role="status">{projectsRes.status >= 500 ? 'Projects are temporarily unavailable.' : 'No published project covers yet.'}</p>}
+    {categories.length > 0 && <nav class="home-categories" aria-label="Explore projects by category"><p class="eyebrow muted">Explore by category</p><ul class="chips">{categories.slice(0, 8).map((category) => <li><a class="chip" href={`/projects?category=${encodeURIComponent(category.value)}`}>{category.value}<span class="muted"> · {category.count}</span></a></li>)}</ul></nav>}
+  </section>
+    ) :
+    id === 'capabilities' ? (
+  <section id="capabilities" data-tone={i % 2 ? 'dark' : 'light'} class="act" data-section-reveal aria-labelledby="caps-h">
+    <h2 id="caps-h" class="act-title">What I build</h2>
+    {capList.length ? (
+      <div class="caps" data-caps>
+        <ul class="cap-tabs" role="tablist" aria-label="Capabilities">{capList.map((c) => <li role="presentation"><button type="button" role="tab" class="cap-tab" data-cap-tab={c.slug} aria-selected="false">{c.name}</button></li>)}</ul>
+        <div class="cap-panels">{capList.map((c) => (
+          <div class="cap-panel" role="tabpanel" data-cap-panel={c.slug}><h3>{c.name}</h3><p class="muted">{c.summary}</p>
+            {c.projects.length ? <ul class="chips">{c.projects.map((p) => <li><a class="chip" href={`/projects/${p.slug}`}>{p.name}</a></li>)}</ul> : <p class="muted">No public proof project yet.</p>}</div>))}</div>
+      </div>) : <p class="muted" role="status">Capabilities will appear here once they are published. <a href="/capabilities">See the page</a>.</p>}
+  </section>
+    ) :
+    id === 'lab' ? (
+  <section id="lab" data-tone={i % 2 ? 'dark' : 'light'} class="act" data-section-reveal aria-labelledby="lab-h">
+    <h2 id="lab-h" class="act-title">The Lab and the way I work</h2>
+    <div class="split">
+      <div>
+        {labList.length ? <ul class="stack">{labList.map((p) => <li class="lab-row"><span class="badge" data-status={p.lifecycleStatus}>{(STATUS[p.lifecycleStatus] ?? [p.lifecycleStatus])[0]}</span><a href={`/projects/${p.slug}`}>{p.name}</a><p class="muted">{p.summary}</p></li>)}</ul>
+          : <p class="muted">No public experiments right now.</p>}
+        <p class="mt-1"><a class="btn" href="/lab">All experiments</a></p>
+      </div>
+      <div class="manifesto">{lines.length ? lines.map((l) => <p class="reveal-line" data-reveal>{l}</p>) : <p class="muted">Engineering notes will appear here.</p>}</div>
+    </div>
+    <div class="pulse" aria-label="Latest updates">
+      <div><h3 class="eyebrow muted">Journal</h3>{posts.length ? <ul class="stack">{posts.map((j) => <li><a href={`/journal/${j.slug}`}>{j.title}</a> <span class="muted">{formatDate(j.publishedAt)}</span></li>)}</ul> : <p class="muted">No posts yet.</p>}</div>
+      <div><h3 class="eyebrow muted">Changelog</h3>{releases.length ? <ul class="stack">{releases.map((x) => x.restricted
+        ? <li><span class="badge">Restricted</span> <a href={x.gateUrl}>{x.label}</a></li>
+        : <li><a href={`/projects/${x.project.slug}#release-${x.id}`}>{x.project.name} v{x.version}</a> <span class="muted">{x.title}</span></li>)}</ul> : <p class="muted">No releases yet.</p>}</div>
+    </div>
+  </section>
+    ) :
+    id === 'contact' ? (
+  <section id="contact" data-tone={i % 2 ? 'dark' : 'light'} class="act closing" data-section-reveal aria-labelledby="close-h">
+    <h2 id="close-h" class="closing-title">Have something to build?</h2>
+    <p class="muted prose">Tell me what you need. Every message is read and answered by email.</p>
+    <div class="cluster"><button type="button" class="btn btn-primary" id="open-inquiry"><span aria-hidden="true">💬 </span>Start a conversation</button><a class="btn" href="/contact">Contact page</a></div>
+  </section>
+    ) :
+    null}
+  </>))}
+  <InquiryDrawer />
+  <script>import '../scripts/hover-preview.js'; import '../scripts/stage.js';</script>
+</Base>

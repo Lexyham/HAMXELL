@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import { api, safeNext } from '../../lib/api.js';
+const next = safeNext(Astro.url.searchParams.get('next'));
+const incomplete = Astro.url.searchParams.has('incomplete');
+const { body } = await api('/api/v1/restricted/status', Astro.request);
+if (body?.data?.granted) return Astro.redirect(next);
+Astro.response.headers.set('Cache-Control', 'private, no-store');
+Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+---
+<Base title="Restricted collection — HAMXELL" description="Acknowledgment required before viewing the restricted collection." noindex gateView>
+  <section class="section gate page-intro" data-section-reveal aria-labelledby="gate-title">
+    <h1 id="gate-title" class="title-lg">Restricted collection</h1>
+    <div class="prose notice">
+      <p>This collection holds projects the owner does not list publicly. Some of them may be tools that can cause harm or legal trouble if they are misused.</p>
+      <h2 class="eyebrow mt-15">Risks and disclaimers</h2>
+      <ul class="bullets">
+        <li>Information here is provided as it stands, without any warranty.</li>
+        <li>Nothing in this collection is advice, and being shown a project is not permission to use it.</li>
+        <li>You are solely responsible for how you use anything you find here, including compliance with the law where you live.</li>
+        <li>Prototypes and concepts are labelled honestly and may not work as described.</li>
+      </ul>
+      <h2 class="eyebrow mt-15">Your responsibilities</h2>
+      <p>Only continue if you accept the statements below. Your acknowledgment lasts for this browser session, for at most four hours, and ends if you return to the standard collection.</p>
+      <p class="muted">The age statement is a declaration. This site does not verify anyone's age.</p>
+    </div>
+    <form method="post" action="/api/v1/restricted/access" class="gate-form mt-15" data-gate-form>
+      <input type="hidden" name="next" value={next} />
+      <fieldset>
+        <legend>All three are required</legend>
+        <label class="check"><input type="checkbox" name="responsibility" required /><span>I understand that I am responsible for my actions and use of these tools.</span></label>
+        <label class="check"><input type="checkbox" name="risksRead" required /><span>I have read and understood the risks and disclaimers presented here.</span></label>
+        <label class="check"><input type="checkbox" name="ageDeclaration" required /><span>I confirm that I am at least 18 years old.</span></label>
+      </fieldset>
+      {incomplete && <p class="err" role="alert">All three statements must be selected before you can continue.</p>}
+      <div class="cluster">
+        <button class="btn btn-primary" type="submit" data-gate-submit>Continue</button>
+        <a class="btn" href="/projects" data-gate-event="GATE_RETURN">Return to standard projects</a>
+      </div>
+    </form>
+  </section>
+</Base>

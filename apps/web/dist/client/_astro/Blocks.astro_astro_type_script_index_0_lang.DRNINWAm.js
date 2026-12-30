@@ -1,0 +1,1 @@
+for(let e of document.querySelectorAll(`.video-player video`)){let t=e.querySelector(`source`)?.getAttribute(`src`);t&&fetch(`${t}/captions`).then(e=>e.ok?e.json():null).then(n=>{for(let{lang:r,label:i}of n?.data??[])e.append(Object.assign(document.createElement(`track`),{kind:`captions`,srclang:r,label:i,src:`${t}/captions/${r}`}))}).catch(()=>{})}

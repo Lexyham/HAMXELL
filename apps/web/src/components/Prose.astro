@@ -1,0 +1,8 @@
+---
+import { proseBlocks } from '../lib/api.js';
+const { text = '' } = Astro.props;
+const blocks = proseBlocks(text);
+---
+{blocks.map((b) => b.type === 'code'
+  ? <figure class="code-block"><pre tabindex="0"><code data-lang={b.lang || undefined}>{b.text}</code></pre></figure>
+  : <p>{b.text}</p>)}

@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import ReleaseList from '../components/ReleaseList.astro';
+import { api } from '../lib/api.js';
+const cursor = Astro.url.searchParams.get('cursor') ?? '';
+const { status, body } = await api('/api/v1/changelog?' + new URLSearchParams({ limit: '20', ...(cursor ? { cursor } : {}) }));
+if (status >= 500) Astro.response.status = 503;
+if (status === 400) Astro.response.status = 404;
+const data = body?.data ?? { items: [], nextCursor: null };
+const next = data.nextCursor ? '?' + new URLSearchParams({ cursor: data.nextCursor }) : null;
+---
+<Base title="Changelog — HAMXELL" description="Releases and updates across HAMXELL projects, newest first.">
+  <section class="section page-intro" data-section-reveal aria-labelledby="h">
+    <p class="eyebrow muted">Product history</p><h1 id="h" class="title-xl">Changelog</h1>
+    {status >= 500 ? <p class="muted" role="status">The changelog is temporarily unavailable.</p>
+      : data.items.length ? <ReleaseList releases={data.items} showProject />
+      : <p class="muted" role="status">No public releases yet.</p>}
+    {next && <p class="mt-15"><a class="btn" href={next}>Older releases</a></p>}
+  </section>
+</Base>

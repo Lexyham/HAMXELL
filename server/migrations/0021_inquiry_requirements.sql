@@ -1,0 +1,1 @@
+ALTER TABLE "contact_messages" ADD COLUMN "requirements" text DEFAULT '' NOT NULL;

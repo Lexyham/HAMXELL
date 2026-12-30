@@ -1,0 +1,28 @@
+---
+import { STATUS, formatDate } from '../lib/api.js';
+const { projects = [], updates = [], label = 'Connected context' } = Astro.props;
+const name = (s) => (STATUS[s] ?? [s])[0];
+---
+<aside class="context-strip" aria-label={label}>
+  <h2 class="eyebrow muted">{label}</h2>
+  <div class="context-cols">
+    {projects.length > 0 && (
+      <section aria-label="Related projects">
+        <h3 class="context-h">Related projects</h3>
+        <ul class="chips">{projects.map((p) => <li><a class="chip" href={`/projects/${p.slug}`}>{p.name} <span class="muted">· {name(p.lifecycleStatus)}</span></a></li>)}</ul>
+      </section>
+    )}
+    {updates.length > 0 && (
+      <section aria-label="Recent updates">
+        <h3 class="context-h">Recent updates</h3>
+        <ul class="context-updates">{updates.map((u) => u.restricted
+          ? <li><span class="badge">Restricted</span> <a href={u.gateUrl}>{u.label}</a> <time class="muted" datetime={u.releasedAt}>{formatDate(u.releasedAt)}</time></li>
+          : <li><a href={`/changelog#release-${u.id}`}>{u.project?.name ? `${u.project.name} v${u.version}` : `v${u.version}`}: {u.title}</a> <time class="muted" datetime={u.releasedAt}>{formatDate(u.releasedAt)}</time></li>)}</ul>
+      </section>
+    )}
+    <section aria-label="Start a project">
+      <h3 class="context-h">Want something similar?</h3>
+      <button type="button" class="btn btn-primary" data-open-inquiry>Request a similar build</button>
+    </section>
+  </div>
+</aside>

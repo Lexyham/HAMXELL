@@ -1,0 +1,50 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import CollectionEmpty from '../../components/CollectionEmpty.astro';
+import CollectionSwitch from '../../components/CollectionSwitch.astro';
+import { api, gateUrl, STATUS } from '../../lib/api.js';
+const TYPES = [['OPEN_SOURCE', 'Open source'], ['COMMERCIAL', 'Commercial'], ['CLIENT_WORK', 'Client work'], ['API', 'API'], ['INTERNAL_TOOL', 'Internal tool'], ['EXPERIMENT', 'Experiment'], ['OTHER', 'Other']];
+const sp = Astro.url.searchParams;
+const q = Object.fromEntries(['q', 'keyword', 'category', 'tech', 'lifecycle', 'type', 'sort', 'cursor'].map((k) => [k, (sp.get(k) ?? '').trim()]).filter(([, v]) => v));
+const { status, body } = await api('/api/v1/restricted/projects?' + new URLSearchParams({ limit: '12', ...q }), Astro.request);
+if (status === 403) return Astro.redirect(gateUrl(Astro.url.pathname + Astro.url.search));
+Astro.response.headers.set('Cache-Control', 'private, no-store');
+Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+if (status >= 500 || status === 422) Astro.response.status = status === 422 ? 400 : 503;
+const data = body?.data ?? { items: [], total: 0, nextCursor: null };
+const active = Object.entries(q).filter(([k]) => k !== 'cursor' && k !== 'sort');
+const hasFilters = active.length > 0;
+const next = data.nextCursor ? '?' + new URLSearchParams({ ...q, cursor: data.nextCursor }) : null;
+---
+<Base title="Restricted projects — HAMXELL" description="Restricted collection." noindex>
+  <section class="section page-intro" data-section-reveal aria-labelledby="h">
+    <p class="eyebrow muted">Private collection</p><h1 id="h" class="title-xl">Restricted projects</h1>
+    <CollectionSwitch current="restricted" />
+    <div class="filter-toolbar">
+      <details class="filter-disclosure" id="restricted-filter-panel">
+        <summary class="btn filter-trigger" aria-controls="restricted-filters">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+          <span>Filters</span>
+          {active.length > 0 && <span class="filter-count" aria-label={`${active.length} active filters`}>{active.length}</span>}
+        </summary>
+        <form class="filters" id="restricted-filters" method="get" role="search" aria-label="Filter restricted projects">
+          <label class="field">Search<input type="search" name="q" value={q.q ?? ''} maxlength="80" /></label>
+          <label class="field">Keyword<input type="search" name="keyword" value={q.keyword ?? ''} maxlength="80" /></label>
+          <label class="field">Status
+            <select name="lifecycle"><option value="">Any</option>{Object.entries(STATUS).filter(([k]) => k !== 'ARCHIVED').map(([k, [l]]) => <option value={k} selected={q.lifecycle === k}>{l}</option>)}</select></label>
+          <label class="field">Type
+            <select name="type"><option value="">Any</option>{TYPES.map(([k, l]) => <option value={k} selected={q.type === k}>{l}</option>)}</select></label>
+          <label class="field">Sort
+            <select name="sort">{[['newest', 'Newest'], ['updated', 'Recently updated'], ['popular', 'Most popular'], ['alpha', 'A–Z']].map(([v, l]) => <option value={v} selected={(q.sort ?? 'newest') === v}>{l}</option>)}</select></label>
+          <button class="btn btn-primary" type="submit">Apply</button>
+          {active.length > 0 && <a class="btn" href="/restricted/projects" aria-label="Reset filters" title="Reset filters">Reset</a>}
+        </form>
+      </details>
+      <p class="muted filter-result-count" role="status" aria-live="polite">{status >= 500 ? 'Projects are temporarily unavailable.' : `${data.total} ${data.total === 1 ? 'project' : 'projects'}`}</p>
+    </div>
+    {data.items.length ? <ul class="grid mt-1">{data.items.map((p) => <ProjectCard p={p} />)}</ul>
+      : status < 500 && <CollectionEmpty state={hasFilters ? 'filtered' : 'unstarted'} label={hasFilters ? 'Filter results' : 'Private collection'} count={hasFilters ? '0 matches' : '00 projects'} title={hasFilters ? 'No matching projects' : 'No restricted projects yet'} message={hasFilters ? 'Nothing in the collection matches these filters. Adjust your search or return to the full collection.' : 'This collection is waiting for its first project. In the meantime, there is plenty to explore.'} actionHref={hasFilters ? '/restricted/projects' : '/projects'} actionLabel={hasFilters ? 'Clear filters' : 'Browse standard projects'} />}
+    {next && <p class="mt-15"><a class="btn" href={next}>Next page</a></p>}
+  </section>
+</Base>

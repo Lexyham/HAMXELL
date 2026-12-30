@@ -1,0 +1,9 @@
+---
+// Shows src/assets/photos/<name>.(jpg|jpeg|png|webp) when present, else the fallback, else a labelled space.
+const files = import.meta.glob('../assets/photos/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}', { eager: true, query: '?url', import: 'default' });
+const { name, alt, ratio = '4 / 3', fallback } = Astro.props;
+const src = Object.entries(files).find(([path]) => path.split('/').pop().replace(/\.\w+$/, '') === name)?.[1] ?? fallback;
+---
+{src
+  ? <img class="photo" src={src} alt={alt} loading="lazy" style={`aspect-ratio:${ratio}`} />
+  : <div class="photo photo-empty" style={`aspect-ratio:${ratio}`} role="img" aria-label={`Space for a photo: ${alt}`}><span>{alt}<br />{name}</span></div>}

@@ -1,0 +1,59 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import CollectionEmpty from '../../components/CollectionEmpty.astro';
+import CollectionSwitch from '../../components/CollectionSwitch.astro';
+import { api, STATUS } from '../../lib/api.js';
+const TYPES = [['OPEN_SOURCE', 'Open source'], ['COMMERCIAL', 'Commercial'], ['CLIENT_WORK', 'Client work'], ['API', 'API'], ['INTERNAL_TOOL', 'Internal tool'], ['EXPERIMENT', 'Experiment'], ['OTHER', 'Other']];
+const sp = Astro.url.searchParams;
+const q = Object.fromEntries(['q', 'keyword', 'category', 'tech', 'lifecycle', 'type', 'featured', 'year', 'sort', 'cursor'].map((k) => [k, (sp.get(k) ?? '').trim()]).filter(([, v]) => v));
+const [{ status, body }, facetRes] = await Promise.all([api('/api/v1/projects?' + new URLSearchParams({ limit: '12', ...q }), Astro.request), api('/api/v1/projects-facets', Astro.request)]);
+const facets = facetRes.body?.data ?? { categories: [], technologies: [], years: [] };
+const without = (k) => { const n = new URLSearchParams(Object.entries(q).filter(([x]) => x !== k && x !== 'cursor')); return n.size ? `?${n}` : '/projects'; };
+const LABELS = { q: 'Search', keyword: 'Keyword', keyword: 'Keyword', category: 'Category', tech: 'Technology', lifecycle: 'Status', type: 'Type', featured: 'Featured', year: 'Year' };
+if (status >= 500) Astro.response.status = 503;
+const data = body?.data ?? { items: [], total: 0, nextCursor: null };
+const active = Object.entries(q).filter(([k]) => k !== 'cursor' && k !== 'sort');
+const hasFilters = active.length > 0;
+const next = data.nextCursor ? '?' + new URLSearchParams({ ...q, cursor: data.nextCursor }) : null;
+---
+<Base title="Projects — HAMXELL" description="Browse HAMXELL projects by status, technology and category." ogUrl={new URL(Object.keys(q).some((k) => k !== 'cursor') ? `/projects?${new URLSearchParams(Object.entries(q).filter(([k]) => k !== 'cursor'))}` : '/projects', Astro.url.origin).toString()}>
+  <section class="section page-intro" data-section-reveal aria-labelledby="h">
+    <p class="eyebrow muted">Selected work</p><h1 id="h" class="title-xl">Projects</h1>
+    <CollectionSwitch current="standard" />
+    <div class="filter-toolbar">
+      <details class="filter-disclosure" id="projects-filter-panel">
+        <summary class="btn filter-trigger" aria-controls="project-filters">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+          <span>Filters</span>
+          {active.length > 0 && <span class="filter-count" aria-label={`${active.length} active filters`}>{active.length}</span>}
+        </summary>
+        <form class="filters" id="project-filters" method="get" role="search" aria-label="Filter projects">
+          <label class="field">Search<input type="search" name="q" value={q.q ?? ''} maxlength="80" /></label>
+          <label class="field">Keyword<input type="search" name="keyword" value={q.keyword ?? ''} maxlength="80" /></label>
+          <label class="field">Status
+            <select name="lifecycle"><option value="">Any</option>{Object.entries(STATUS).filter(([k]) => k !== 'ARCHIVED').map(([k, [l]]) => <option value={k} selected={q.lifecycle === k}>{l}</option>)}</select></label>
+          <label class="field">Type
+            <select name="type"><option value="">Any</option>{TYPES.map(([k, l]) => <option value={k} selected={q.type === k}>{l}</option>)}</select></label>
+          <label class="field">Sort
+            <select name="sort">{[['newest', 'Newest'], ['updated', 'Recently updated'], ['popular', 'Most popular'], ['alpha', 'A–Z']].map(([v, l]) => <option value={v} selected={(q.sort ?? 'newest') === v}>{l}</option>)}</select></label>
+          <label class="field">Category
+            <select name="category"><option value="">Any</option>{facets.categories.map((f) => <option value={f.value} selected={q.category === f.value}>{f.value} ({f.count})</option>)}</select></label>
+          <label class="field">Technology
+            <select name="tech"><option value="">Any</option>{facets.technologies.map((f) => <option value={f.value} selected={q.tech === f.value}>{f.value} ({f.count})</option>)}</select></label>
+          <label class="field">Year
+            <select name="year"><option value="">Any</option>{facets.years.map((f) => <option value={f.value} selected={q.year === f.value}>{f.value}</option>)}</select></label>
+          <label class="check"><input type="checkbox" name="featured" value="true" checked={q.featured === 'true'} /> Featured only</label>
+          <button class="btn btn-primary" type="submit">Apply</button>
+          {active.length > 0 && <a class="btn" href="/projects" aria-label="Reset filters" title="Reset filters">Reset</a>}
+        </form>
+      </details>
+      <p class="muted filter-result-count" role="status" aria-live="polite">{status >= 500 ? 'Projects are temporarily unavailable.' : status === 422 ? 'That search is not valid. Shorten it or reset the filters.' : `${data.total} ${data.total === 1 ? 'project' : 'projects'}`}</p>
+    </div>
+    {active.length > 0 && <p><button type="button" class="btn" data-share data-share-filtered data-share-title="HAMXELL projects">Share this view</button></p>}
+    {active.length > 0 && <ul class="chips" aria-label="Active filters">{active.map(([k, v]) => <li><a class="chip" href={without(k)} aria-label={`Remove filter ${LABELS[k] ?? k}: ${v}`}>{LABELS[k] ?? k}: {v} ✕</a></li>)}</ul>}
+    {data.items.length ? <ul class="grid mt-1">{data.items.map((p) => <ProjectCard p={p} />)}</ul>
+      : status < 500 && status !== 422 && <CollectionEmpty state={hasFilters ? 'filtered' : 'unstarted'} label={hasFilters ? 'Filter results' : 'Selected work'} count={hasFilters ? '0 matches' : '00 projects'} title={hasFilters ? 'No matching projects' : 'No projects yet'} message={hasFilters ? 'Nothing in the collection matches these filters. Adjust your search or return to the full collection.' : 'There are no public projects to browse right now. Explore the Lab for experiments and prototypes.'} actionHref={hasFilters ? '/projects' : '/lab'} actionLabel={hasFilters ? 'Clear filters' : 'Explore the Lab'} />}
+    {next && <p class="mt-15"><a class="btn" href={next}>Next page</a></p>}
+  </section>
+</Base>

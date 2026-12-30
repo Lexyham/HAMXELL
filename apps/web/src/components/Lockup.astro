@@ -1,0 +1,15 @@
+---
+import { H_PATHS, ARC_PATHS, WORD_PATHS, RADIUS, LOCKUP_BOX } from '../../../../shared/branding/logo.js';
+const { tagline = false, class: extra = '' } = Astro.props;
+---
+<div class={`lockup-block ${extra}`.trim()}>
+  <span class="lockup" role="img" aria-label="HAMXELL">
+    <svg viewBox={LOCKUP_BOX} aria-hidden="true" focusable="false">
+      {ARC_PATHS.map((d) => <path class="logo-arc" fill-rule="evenodd" d={d} />)}
+      {H_PATHS.map((d) => <path class="logo-h" fill-rule="evenodd" d={d} />)}
+      <circle class="core" r={RADIUS} />
+      {WORD_PATHS.map((d) => <path class="logo-word" fill-rule="evenodd" d={d} />)}
+    </svg>
+  </span>
+  {tagline && <p class="lockup-tag">One ecosystem. Multiple products. One identity.</p>}
+</div>

@@ -1,0 +1,30 @@
+---
+import Photo from '../components/Photo.astro';
+import Base from '../layouts/Base.astro';
+import ContextStrip from '../components/ContextStrip.astro';
+import InquiryDrawer from '../components/InquiryDrawer.astro';
+import { api, STATUS, recentUpdates } from '../lib/api.js';
+const { status, body } = await api('/api/v1/capabilities', Astro.request);
+if (status >= 500) Astro.response.status = 503;
+const caps = body?.data ?? [];
+const proof = [...new Map(caps.flatMap((c) => c.projects).map((p) => [p.slug, p])).values()].slice(0, 6);
+const updates = await recentUpdates(Astro.request);
+---
+<Base title="Capabilities — HAMXELL" description="What HAMXELL builds, with the projects that prove it.">
+  <section class="section page-intro" data-section-reveal aria-labelledby="h">
+    <p class="eyebrow muted">What I build</p><h1 id="h" class="title-xl">Capabilities</h1>
+    <p class="muted prose">Each capability links to real projects that show it. There are no skill percentages here, only evidence.</p>
+    <div class="photo-set">{[1, 2, 3, 4, 5].map((n) => <Photo name={`service-0${n}`} alt={`Service visual ${n}`} />)}</div>
+    {caps.length === 0 ? <p class="muted mt-1" role="status">{status >= 500 ? 'Capabilities are temporarily unavailable.' : 'No capabilities published yet.'}</p> : (
+      <ul class="stack mt-15">{caps.map((c) => (
+        <li class="cap-card" id={c.slug}>
+          <h2>{c.name}</h2>
+          {c.summary && <p class="muted">{c.summary}</p>}
+          {c.evidence && <p><strong>Evidence:</strong> {c.evidence}</p>}
+          {c.projects.length > 0 ? <ul class="chips" aria-label={`Projects showing ${c.name}`}>{c.projects.map((p) => <li><a class="chip" href={`/projects/${p.slug}`}>{p.name} <span class="muted">· {(STATUS[p.lifecycleStatus] ?? [p.lifecycleStatus])[0]}</span></a></li>)}</ul>
+            : <p class="muted">No public project is linked to this yet.</p>}
+        </li>))}</ul>)}
+    <ContextStrip projects={proof} updates={updates} />
+  </section>
+  <InquiryDrawer />
+</Base>

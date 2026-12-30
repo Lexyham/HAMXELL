@@ -1,0 +1,24 @@
+---
+const { current = 'standard' } = Astro.props;
+---
+<div class="switch" role="group" aria-label="Project collection">
+  {current === 'standard' ? (
+    <>
+      <span class="switch-item" aria-current="true">Standard</span>
+      <a class="switch-item" href="/restricted/projects" data-gate-event="GATE_SWITCH" aria-label="Restricted projects, acknowledgment required" title="Restricted projects: acknowledgment required first">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        <span>Restricted</span>
+      </a>
+    </>
+  ) : (
+    <>
+      <form method="post" action="/api/v1/restricted/leave">
+        <button class="switch-item" type="submit" data-gate-event="GATE_RETURN" title="Return to the standard collection and end restricted access">Standard</button>
+      </form>
+      <span class="switch-item" aria-current="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        <span>Restricted</span>
+      </span>
+    </>
+  )}
+</div>

@@ -1,0 +1,19 @@
+---
+import Base from '../../../layouts/Base.astro';
+import JournalArticle from '../../../components/JournalArticle.astro';
+import { api } from '../../../lib/api.js';
+const { exp = '', sig = '' } = Object.fromEntries(Astro.url.searchParams);
+const { status, body } = await api(`/api/v1/preview/journal/${encodeURIComponent(Astro.params.id)}?exp=${encodeURIComponent(exp)}&sig=${encodeURIComponent(sig)}`, Astro.request);
+const post = body?.data;
+Astro.response.headers.set('Cache-Control', 'no-store');
+Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+if (!post) Astro.response.status = status === 503 ? 503 : 404;
+---
+<Base title="Preview — HAMXELL" noindex track={false}>
+  {post ? (
+    <>
+      <p class="section preview-status muted" role="status">Preview of the saved post. Visibility: {post.visibility}.</p>
+      <JournalArticle post={post} preview />
+    </>
+  ) : <section class="section page-intro preview-error" data-section-reveal><p class="eyebrow muted">Private preview</p><h1 class="title-xl">Preview link expired or invalid</h1><p class="muted">Request a fresh preview link from the site owner.</p></section>}
+</Base>
